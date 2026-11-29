@@ -13,6 +13,12 @@ export default function SocialButtons({ next }: { next: string }) {
   async function start(provider: SocialProvider) {
     setBusy(provider);
     setError("");
+    // 네이버는 Supabase 기본 지원이 없어 리얼해브 서버를 거쳐 감
+    if (provider === "naver") {
+      // eslint-disable-next-line @next/next/no-location-assign-relative-destination -- 서버 주소로 전체 이동(네이버로 다시 넘어감)
+      window.location.assign(`/auth/naver/start?next=${encodeURIComponent(next)}`);
+      return;
+    }
     const redirectTo = `${window.location.origin}/auth/callback?next=${encodeURIComponent(next)}`;
     const { error: err } = await createClient().auth.signInWithOAuth({
       provider,

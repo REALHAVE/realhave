@@ -282,3 +282,9 @@ button.soc:disabled {
   border-color: #dadce0 !important;
   color: #3c4043 !important;
 }
+
+.soc_naver {
+  background: #03c75a !important;
+  border-color: #03c75a !important;
+  color: #fff !important;
+}

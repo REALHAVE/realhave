@@ -22,7 +22,14 @@ export default function LoginForm() {
         <p className={styles.message}>로그인이 필요한 메뉴예요. 로그인 후 이동합니다.</p>
       )}
       {params.get("error") === "social" && !state.error && (
-        <p className={styles.error}>소셜 로그인을 마치지 못했어요. 다시 시도하거나 이메일로 로그인해 주세요.</p>
+        <p className={styles.error}>
+          소셜 로그인을 마치지 못했어요. 다시 시도하거나 이메일로 로그인해 주세요.
+          {params.get("reason") && (
+            <small style={{ display: "block", marginTop: 4, fontWeight: 500, wordBreak: "break-all" }}>
+              (원인: {params.get("reason")})
+            </small>
+          )}
+        </p>
       )}
       {state.error && <p className={styles.error}>{state.error}</p>}
 

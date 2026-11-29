@@ -4,7 +4,15 @@ import { useActionState } from "react";
 import { completeProfile, type FormState } from "../../actions";
 import styles from "../../auth.module.css";
 
-export default function CompleteForm({ nickname, next }: { nickname: string; next: string }) {
+export default function CompleteForm({
+  nickname,
+  phone,
+  next,
+}: {
+  nickname: string;
+  phone: string; // 네이버처럼 휴대폰번호를 주는 소셜 로그인이면 미리 채움
+  next: string;
+}) {
   const [state, action, pending] = useActionState<FormState, FormData>(completeProfile, {});
   const v = state.values ?? {};
   return (
@@ -24,7 +32,7 @@ export default function CompleteForm({ nickname, next }: { nickname: string; nex
           <div>
             <label className={styles.label} htmlFor="phone">휴대폰번호</label>
             <input id="phone" className={styles.input} type="tel" name="phone" inputMode="numeric"
-              autoComplete="tel" required defaultValue={v.phone} placeholder="010-1234-5678" />
+              autoComplete="tel" required defaultValue={v.phone ?? phone} placeholder="010-1234-5678" />
           </div>
         </div>
         <label className={styles.agree}>
