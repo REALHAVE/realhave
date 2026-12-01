@@ -29,8 +29,16 @@ export function passwordProblem(pw: string): string | null {
 // 로그인 후 돌아갈 주소: 우리 사이트 안의 주소만 허용 (외부 사이트로 보내기 방지)
 export function safeNext(next: unknown, fallback = "/") {
   if (typeof next !== "string") return fallback;
-  if (!next.startsWith("/") || next.startsWith("//") || next.startsWith("/\\"))
+  // 보이지 않는 문자(탭·줄바꿈 등)·역슬래시는 거부 — 브라우저가 지우면서 "//가짜사이트"가 되는 수법 방지
+  if (/[\u0000-\u001f\u007f\\]/.test(next)) return fallback;
+  if (!next.startsWith("/") || next.startsWith("//")) return fallback;
+  // 최종 확인: 실제로 우리 사이트 안의 주소로 해석되는지
+  try {
+    const base = "https://realhave.invalid";
+    if (new URL(next, base).origin !== base) return fallback;
+  } catch {
     return fallback;
+  }
   return next;
 }
 
