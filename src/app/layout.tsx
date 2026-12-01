@@ -25,6 +25,10 @@ const playfair = Playfair_Display({
 export const metadata: Metadata = {
   title: "Real HAVE · 리얼해브",
   description: "정품인증 중고명품 개인간 거래",
+  applicationName: "리얼해브",
+  // 아이폰 "홈 화면에 추가" 시 앱처럼 열리게
+  appleWebApp: { capable: true, title: "리얼해브", statusBarStyle: "default" },
+  formatDetection: { telephone: false },
 };
 
 export const viewport: Viewport = {
