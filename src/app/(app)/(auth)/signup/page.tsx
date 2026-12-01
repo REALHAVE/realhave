@@ -2,6 +2,7 @@
 
 import { useActionState } from "react";
 import { signup, type FormState } from "../actions";
+import AgreeLabel from "../AgreeLabel";
 import AuthTopBar from "../AuthTopBar";
 import styles from "../auth.module.css";
 
@@ -48,7 +49,7 @@ export default function SignupPage() {
 
           <label className={styles.agree}>
             <input type="checkbox" name="agree" required />
-            이용약관 및 개인정보처리방침에 동의합니다
+            <AgreeLabel />
           </label>
 
           <button className={styles.btnFull} disabled={pending}>

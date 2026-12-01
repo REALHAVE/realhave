@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Suspense } from "react";
 import { logout } from "@/app/(app)/(auth)/actions";
+import SiteFooter from "@/components/SiteFooter";
 import { getSessionUser } from "@/lib/auth/session";
 import { listMyProducts } from "@/lib/catalog";
 import { countPurchases, countWishlist, getMyRooms, getMySupportThreads } from "@/lib/chat";
@@ -11,11 +12,12 @@ export const metadata = { title: "마이페이지 · Real HAVE" };
 
 type MenuItem = { label: string; href?: string; note?: string };
 
-// href 가 없는 메뉴는 아직 준비 중 (약관은 13단계, 내정보수정·앱설정은 추후)
+// href 가 없는 메뉴는 아직 준비 중
 const MENU_COMMON: MenuItem[] = [
   { label: "공지사항", href: "/notices" },
   { label: "고객센터 · 1:1 문의", href: "/support" },
-  { label: "약관 및 정책", note: "준비 중" },
+  { label: "이용약관", href: "/terms" },
+  { label: "개인정보처리방침", href: "/privacy" },
 ];
 
 function Menu({ items }: { items: MenuItem[] }) {
@@ -54,6 +56,7 @@ function GuestView() {
         </p>
       </div>
       <Menu items={MENU_COMMON} />
+      <SiteFooter />
     </>
   );
 }
@@ -119,6 +122,7 @@ async function MyPageContent() {
       <form action={logout}>
         <button className={styles.logout}>로그아웃</button>
       </form>
+      <SiteFooter />
     </>
   );
 }

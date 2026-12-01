@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Suspense } from "react";
 import ListedCard from "@/components/catalog/ListedCard";
+import SiteFooter from "@/components/SiteFooter";
 import TopBar from "@/components/TopBar";
 import { getPopularBrands, listProducts } from "@/lib/catalog";
 import styles from "./home.module.css";
@@ -61,6 +62,8 @@ export default function HomePage() {
       <Suspense fallback={<div className={styles.scrollSkeleton} />}>
         <LatestProducts />
       </Suspense>
+
+      <SiteFooter />
     </>
   );
 }

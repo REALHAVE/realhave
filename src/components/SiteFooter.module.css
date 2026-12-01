@@ -1,0 +1,48 @@
+.footer {
+  margin-top: 28px;
+  padding: 20px 20px 8px;
+  border-top: 1px solid var(--line);
+  background: var(--cream);
+  color: var(--ink-soft);
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 10px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.privacy {
+  font-weight: 800; /* 개인정보처리방침은 눈에 띄게 표시 */
+}
+
+.notice {
+  margin-bottom: 10px;
+}
+
+.info div {
+  display: flex;
+  gap: 6px;
+}
+
+.info dt {
+  flex-shrink: 0;
+}
+
+.info dt::after {
+  content: " :";
+}
+
+.info a {
+  text-decoration: underline;
+}
+
+.copy {
+  margin-top: 10px;
+}
