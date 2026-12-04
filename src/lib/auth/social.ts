@@ -5,7 +5,7 @@ export type SocialProvider = "kakao" | "naver" | "apple" | "google";
 
 export const SOCIAL_PROVIDERS: { id: SocialProvider; label: string; enabled: boolean }[] = [
   { id: "kakao", label: "카카오로 시작하기", enabled: true }, // 2026-11-29 설정 완료
-  { id: "naver", label: "네이버로 시작하기", enabled: false }, // 네이버 개발자센터·환경변수 설정 후 켬
+  { id: "naver", label: "네이버로 시작하기", enabled: true }, // 2026-12-05 설정 완료 (네이버 검수 전: 테스트 ID만 로그인)
   { id: "apple", label: "Apple로 시작하기", enabled: false },
   { id: "google", label: "Google로 시작하기", enabled: true }, // 2026-11-28 설정 완료 (Google 앱은 '테스트 중' — 13단계에서 게시)
 ];
