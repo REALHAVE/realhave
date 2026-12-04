@@ -21,7 +21,7 @@
 | 11 | 신고하기·1:1 문의·공지사항(회원), 회원탈퇴, 관리자 회원삭제 | migration 16 · 결정 15: 미처리 신고 대화는 탈퇴해도 증거 보관 |
 | 11+ | 신고자 전용 안내(접수됨(사유)/처리 결과), 관리자↔회원 1:1 채팅, 신고 처리 중 탈퇴·상품삭제 불가 | migration 17·18·19 |
 | 11++ | 신고 처리 중 상품 수정 금지, 탈퇴 시 거래완료 상품 삭제 + 법정 보관함(계약 5년·분쟁 3년·광고 6개월) | migration 20 · 관리자 "법정 보관 기록" 메뉴에서 매월 파기 |
-| 12 (진행 중) | 소셜 로그인: 공통(버튼·/auth/callback·/signup/complete) ✅, Google ✅(테스트 사용자만), 카카오 ✅, 네이버 코드 배포(설정 대기 — 대표님 Vercel 로그인 문제로 보류), Apple 보류 | migration 21 · 버튼 켜기: src/lib/auth/social.ts |
+| 12 (진행 중) | 소셜 로그인: 공통(버튼·/auth/callback·/signup/complete) ✅, Google ✅(테스트 사용자만), 카카오 ✅, 네이버 ✅ 버튼 켬(2026-12-05, 검수 전이라 테스트 ID만 — 실제 로그인 테스트 대기), Apple 보류 | migration 21 · 버튼 켜기: src/lib/auth/social.ts |
 | 13-1 | 홈 화면 아이콘(PWA): manifest, 세리프 R 아이콘, 아이폰 앱처럼 열기 | |
 | 13-2 | 이용약관·개인정보처리방침(**초안**)·사업자 정보·통신판매중개자 고지, 가입 동의(만 14세) | 사업자 정보는 src/lib/company.ts 한 곳 |
 | 13-4 | 보안 점검: 외부 사이트 보내기 취약점 수정, 보안 헤더, 방문자 쓰기 권한 제거, 비로그인 공격 테스트 통과 | migration 22 |
@@ -50,7 +50,7 @@
 - 메일 발송 오류는 Supabase → Logs → Auth에서 원인을 볼 수 있습니다. (534 = 앱 비밀번호가 필요함, 535 = 아이디·비밀번호가 틀림)
 
 ## 남은 일
-1. **12단계 이어서 — 네이버 설정** (대표님): 네이버 개발자센터 앱 등록(네이버 로그인, 이메일 필수, Callback URL https://realhave.vercel.app/auth/naver/callback, 테스트 ID 등록) → Supabase Secret key 복사 → .env.local과 Vercel에 NAVER_CLIENT_ID · NAVER_CLIENT_SECRET · SUPABASE_SECRET_KEY 입력 → "네이버 설정 완료" → (Claude) /api/health 확인·재배포·버튼 켜기
+1. **네이버 로그인 실제 테스트** (대표님): 테스트 ID로 등록한 네이버 계정으로 로그인 → 추가 정보 입력 → 마이페이지 확인. (Vercel 키 3개 입력·재배포·버튼 켜기는 2026-12-05 완료. 점검 주소 /api/health 의 server 세 항목 ok)
 2. 12단계: Apple (연 $99, 진행 여부 결정 필요). 네이버도 정식 공개 전 네이버 **검수** 필요(13단계 이후)
 3. 미완 테스트: 신고 중 상품 수정 경고, 테스트 계정 탈퇴 후 법정 보관 기록 생성
 4. **13-3 도메인 연결 (www.realhave.co.kr)** — 대표님: Vercel → Settings → Domains 에 www.realhave.co.kr·realhave.co.kr(→www) 추가 → 도메인 구매처 DNS에 Vercel이 보여주는 A·CNAME 입력 → Valid Configuration 확인 → "도메인 연결 완료"
