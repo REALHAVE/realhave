@@ -1,6 +1,6 @@
 # 리얼해브 진행 현황
 
-> 마지막 업데이트: 2026-12-02. 기준 설계 문서는 `docs/step1-design.md`입니다.
+> 마지막 업데이트: 2026-12-05. 기준 설계 문서는 `docs/step1-design.md`입니다.
 
 ## 완료
 
@@ -21,7 +21,7 @@
 | 11 | 신고하기·1:1 문의·공지사항(회원), 회원탈퇴, 관리자 회원삭제 | migration 16 · 결정 15: 미처리 신고 대화는 탈퇴해도 증거 보관 |
 | 11+ | 신고자 전용 안내(접수됨(사유)/처리 결과), 관리자↔회원 1:1 채팅, 신고 처리 중 탈퇴·상품삭제 불가 | migration 17·18·19 |
 | 11++ | 신고 처리 중 상품 수정 금지, 탈퇴 시 거래완료 상품 삭제 + 법정 보관함(계약 5년·분쟁 3년·광고 6개월) | migration 20 · 관리자 "법정 보관 기록" 메뉴에서 매월 파기 |
-| 12 (진행 중) | 소셜 로그인: 공통(버튼·/auth/callback·/signup/complete) ✅, Google ✅(테스트 사용자만), 카카오 ✅, 네이버 ✅ (2026-12-05 대표님 로그인 테스트 통과, 검수 전이라 테스트 ID만), Apple 보류 | migration 21 · 버튼 켜기: src/lib/auth/social.ts |
+| 12 | 소셜 로그인: 공통(버튼·/auth/callback·/signup/complete) ✅, Google ✅(테스트 사용자만), 카카오 ✅, 네이버 ✅ (2026-12-05 대표님 로그인 테스트 통과, 검수 전이라 테스트 ID만), Apple 보류 | migration 21 · 버튼 켜기: src/lib/auth/social.ts |
 | 13-1 | 홈 화면 아이콘(PWA): manifest, 세리프 R 아이콘, 아이폰 앱처럼 열기 | |
 | 13-2 | 이용약관·개인정보처리방침(**초안**)·사업자 정보·통신판매중개자 고지, 가입 동의(만 14세) | 사업자 정보는 src/lib/company.ts 한 곳 |
 | 13-4 | 보안 점검: 외부 사이트 보내기 취약점 수정, 보안 헤더, 방문자 쓰기 권한 제거, 비로그인 공격 테스트 통과 | migration 22 |
@@ -53,7 +53,8 @@
 1. (완료) 네이버 로그인 — 2026-12-05 대표님 테스트 이상 없음. 정식 공개 전 네이버 검수 필요
 2. 12단계: Apple (연 $99, 진행 여부 결정 필요). 네이버도 정식 공개 전 네이버 **검수** 필요(13단계 이후)
 3. 미완 테스트: 신고 중 상품 수정 경고, 테스트 계정 탈퇴 후 법정 보관 기록 생성
-4. **13-3 도메인 연결 (www.realhave.co.kr)** — 대표님: Vercel → Settings → Domains 에 www.realhave.co.kr·realhave.co.kr(→www) 추가 → 도메인 구매처 DNS에 Vercel이 보여주는 A·CNAME 입력 → Valid Configuration 확인 → "도메인 연결 완료"
+4. **13-3 도메인 연결** — ✅ 2026-12-05 연결 완료: https://www.realhave.co.kr (realhave.co.kr → www 308 이동, https 자동, 도메인클럽 구입·네임서버 ns1/ns2.ibrain.kr, A @ 216.198.79.1 · CNAME www 6097f573f3c18c92.vercel-dns-017.com). Vercel 프로젝트(realhave) → 왼쪽 메뉴 Domains 에 등록 (All Projects 팀 화면 아님). realhave.vercel.app 도 계속 접속됨
+   - **다음(대표님, 한 곳씩): ① Supabase** Authentication → URL Configuration: Site URL = https://www.realhave.co.kr, Redirect URLs 에 https://www.realhave.co.kr/** 추가(기존 vercel.app 유지) → "Supabase 완료" → ② 네이버 서비스 URL·Callback(https://www.realhave.co.kr/auth/naver/callback 추가 — 새 주소에서 네이버 로그인은 이 등록 전까지 실패) → ③ 카카오 Web 사이트 도메인 → ④ Google 승인된 JS 원본 + 브랜딩(홈페이지·/privacy·/terms·승인 도메인 realhave.co.kr) → 앱 게시
    - 연결 후 바꿀 설정: Supabase Site URL·Redirect URLs, Google 클라이언트 원본 + **브랜딩(홈페이지·/privacy·/terms·승인 도메인) → 앱 게시**, 카카오 Web 사이트 도메인, 네이버 서비스 URL·Callback
 5. **13-4 남은 대표님 확인**: Supabase Security Advisor 결과, Email 최소 비밀번호 8자
 6. **오픈 전 필수 체크리스트**
