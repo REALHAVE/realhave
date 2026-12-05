@@ -5,7 +5,7 @@ import { SOCIAL_PROVIDERS, type SocialProvider } from "@/lib/auth/social";
 import { createClient } from "@/lib/supabase/client";
 import styles from "../auth.module.css";
 
-// 카카오·Apple·Google 로그인. 누르면 각 회사 로그인 화면으로 갔다가 /auth/callback 으로 돌아옴
+// 소셜 로그인 버튼. 카카오는 Supabase를 거쳐 /auth/callback 으로, 네이버·Google은 리얼해브 서버(/auth/<id>/start)로 연결
 export default function SocialButtons({ next }: { next: string }) {
   const [busy, setBusy] = useState<SocialProvider | null>(null);
   const [error, setError] = useState("");

@@ -271,12 +271,6 @@ button.soc:disabled {
   color: rgba(0, 0, 0, 0.85) !important;
 }
 
-.soc_apple {
-  background: #000 !important;
-  border-color: #000 !important;
-  color: #fff !important;
-}
-
 .soc_google {
   background: #fff !important;
   border-color: #dadce0 !important;

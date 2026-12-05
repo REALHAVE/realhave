@@ -2,7 +2,7 @@ import { NextResponse, type NextRequest } from "next/server";
 import { safeNext } from "@/lib/auth/validation";
 import { createClient } from "@/lib/supabase/server";
 
-// 소셜 로그인(카카오·Apple·Google)에서 돌아오는 주소.
+// 소셜 로그인(카카오 — 네이버·Google은 /auth/naver·/auth/google)에서 돌아오는 주소.
 // 받은 코드로 로그인을 완료하고, 처음 가입이면 추가 정보 입력 화면으로 보냄
 export async function GET(request: NextRequest) {
   const url = request.nextUrl;
