@@ -36,7 +36,10 @@ export async function GET(request: NextRequest) {
   const code = url.searchParams.get("code");
   const state = url.searchParams.get("state");
   if (url.searchParams.get("error")) return fail(url.searchParams.get("error_description") ?? "cancelled");
-  if (!code || !state || !savedState || state !== savedState) return fail("state mismatch");
+  // 원인 구분: 쿠키 없음(다른 브라우저·앱으로 돌아옴/10분 초과) vs 값 다름(로그인 버튼을 두 번 누름 등)
+  if (!code || !state) return fail("state mismatch (no code)");
+  if (!savedState) return fail(`state mismatch (no cookie @ ${url.host})`);
+  if (state !== savedState) return fail("state mismatch (different)");
 
   const clientId = process.env.NAVER_CLIENT_ID;
   const clientSecret = process.env.NAVER_CLIENT_SECRET;
