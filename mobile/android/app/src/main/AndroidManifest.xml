@@ -22,6 +22,14 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
 
+            <!-- 휴대폰 브라우저에서 소셜 로그인을 마치고 앱으로 돌아오는 링크: kr.co.realhave.app://auth?code=… -->
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="kr.co.realhave.app" android:host="auth" />
+            </intent-filter>
+
         </activity>
 
         <provider

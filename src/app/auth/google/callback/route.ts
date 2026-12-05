@@ -1,5 +1,5 @@
 import type { NextRequest } from "next/server";
-import { afterLogin, callbackHelpers, loginByVerifiedEmail } from "@/lib/auth/server-login";
+import { callbackHelpers } from "@/lib/auth/server-login";
 
 type GoogleProfile = {
   sub?: string;
@@ -14,7 +14,7 @@ type GoogleProfile = {
 //  3) 같은 이메일의 리얼해브 회원을 찾거나 새로 만들고 → 4) 로그인 처리 (쿠키)
 // 예전(Supabase 경유)에 Google로 가입한 회원도 같은 이메일이라 그대로 같은 계정으로 로그인됨
 export async function GET(request: NextRequest) {
-  const { url, saved, next, done, fail, checkState } = callbackHelpers(request, "google", ["state", "verifier"]);
+  const { url, saved, fail, checkState, finish } = callbackHelpers(request, "google", ["state", "verifier"]);
 
   const code = url.searchParams.get("code");
   const state = url.searchParams.get("state");
@@ -58,12 +58,10 @@ export async function GET(request: NextRequest) {
   // 확인 안 된 이메일로 남의 계정에 들어가는 것을 막음
   if (profile.email_verified !== true) return fail("email not verified");
 
-  // 3)·4) 회원 찾기·만들기 + 로그인
-  const result = await loginByVerifiedEmail(email, {
+  // 3)·4) 회원 찾기·만들기 + 로그인(앱이면 앱으로)
+  return finish(email, {
     nickname: profile.name || profile.given_name || "",
     provider: "google",
     google_id: profile.sub,
   });
-  if (!result.ok) return fail(result.reason);
-  return done(afterLogin(url.origin, next, result.needsOnboarding));
 }

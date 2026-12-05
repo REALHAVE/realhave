@@ -1,5 +1,5 @@
 import type { NextRequest } from "next/server";
-import { afterLogin, callbackHelpers, loginByVerifiedEmail } from "@/lib/auth/server-login";
+import { callbackHelpers } from "@/lib/auth/server-login";
 
 type NaverProfile = {
   id: string;
@@ -13,7 +13,7 @@ type NaverProfile = {
 //  1) 위조 방지값 확인 → 2) 네이버에서 회원 정보(이메일·별명·휴대폰) 받기
 //  3) 같은 이메일의 리얼해브 회원을 찾거나 새로 만들고 → 4) 로그인 처리 (쿠키)
 export async function GET(request: NextRequest) {
-  const { url, next, done, fail, checkState } = callbackHelpers(request, "naver", ["state"]);
+  const { url, fail, checkState, finish } = callbackHelpers(request, "naver", ["state"]);
 
   const code = url.searchParams.get("code");
   const state = url.searchParams.get("state");
@@ -45,13 +45,11 @@ export async function GET(request: NextRequest) {
   const email = profile?.email?.trim().toLowerCase();
   if (!profile?.id || !email) return fail("email not provided (네이버 개발자센터에서 이메일을 필수 제공 항목으로 설정)");
 
-  // 3)·4) 회원 찾기·만들기 + 로그인 (휴대폰번호는 추가 정보 입력 화면에 미리 채워짐)
-  const result = await loginByVerifiedEmail(email, {
+  // 3)·4) 회원 찾기·만들기 + 로그인(앱이면 앱으로) — 휴대폰번호는 추가 정보 입력 화면에 미리 채워짐
+  return finish(email, {
     nickname: profile.nickname || profile.name || "",
     phone: profile.mobile || "",
     provider: "naver",
     naver_id: profile.id,
   });
-  if (!result.ok) return fail(result.reason);
-  return done(afterLogin(url.origin, next, result.needsOnboarding));
 }

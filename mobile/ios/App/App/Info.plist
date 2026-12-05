@@ -22,6 +22,18 @@
 	<string>$(MARKETING_VERSION)</string>
 	<key>CFBundleVersion</key>
 	<string>$(CURRENT_PROJECT_VERSION)</string>
+	<!-- 휴대폰 브라우저에서 소셜 로그인을 마치고 앱으로 돌아오는 링크: kr.co.realhave.app://auth?code=… -->
+	<key>CFBundleURLTypes</key>
+	<array>
+		<dict>
+			<key>CFBundleURLName</key>
+			<string>kr.co.realhave.app</string>
+			<key>CFBundleURLSchemes</key>
+			<array>
+				<string>kr.co.realhave.app</string>
+			</array>
+		</dict>
+	</array>
 	<key>LSRequiresIPhoneOS</key>
 	<true/>
 	<key>UIApplicationSceneManifest</key>

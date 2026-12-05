@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Fraunces, Noto_Sans_KR, Playfair_Display } from "next/font/google";
+import AppBridge from "@/components/AppBridge";
 import "./globals.css";
 
 // 목업과 같은 폰트 3종 (Google Fonts를 우리 서버에서 직접 제공)
@@ -43,7 +44,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="ko"
       className={`${notoSansKr.variable} ${fraunces.variable} ${playfair.variable}`}
     >
-      <body>{children}</body>
+      <body>
+        {children}
+        <AppBridge />
+      </body>
     </html>
   );
 }
