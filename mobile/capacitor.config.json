@@ -1,0 +1,17 @@
+{
+  "appId": "kr.co.realhave.app",
+  "appName": "리얼해브",
+  "webDir": "www",
+  "server": {
+    "url": "https://www.realhave.co.kr",
+    "cleartext": false,
+    "allowNavigation": ["www.realhave.co.kr", "realhave.co.kr"],
+    "errorPath": "offline.html"
+  },
+  "android": {
+    "allowMixedContent": false
+  },
+  "ios": {
+    "contentInset": "never"
+  }
+}

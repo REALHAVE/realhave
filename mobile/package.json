@@ -1,0 +1,22 @@
+{
+  "name": "realhave-app",
+  "version": "1.0.0",
+  "private": true,
+  "description": "리얼해브 Android·iPhone 앱 (Capacitor). 화면은 https://www.realhave.co.kr 을 그대로 띄움",
+  "scripts": {
+    "sync": "cap sync",
+    "android": "cap open android",
+    "assets": "capacitor-assets generate --iconBackgroundColor \"#4A1A35\" --iconBackgroundColorDark \"#4A1A35\" --splashBackgroundColor \"#4A1A35\" --splashBackgroundColorDark \"#4A1A35\""
+  },
+  "dependencies": {
+    "@capacitor/android": "^8.3.0",
+    "@capacitor/app": "^8.0.0",
+    "@capacitor/browser": "^8.0.0",
+    "@capacitor/core": "^8.3.0",
+    "@capacitor/ios": "^8.3.0"
+  },
+  "devDependencies": {
+    "@capacitor/assets": "^3.0.5",
+    "@capacitor/cli": "^8.3.0"
+  }
+}

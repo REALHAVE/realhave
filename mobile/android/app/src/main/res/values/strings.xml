@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">리얼해브</string>
+    <string name="title_activity_main">리얼해브</string>
+    <string name="package_name">kr.co.realhave.app</string>
+    <string name="custom_url_scheme">kr.co.realhave.app</string>
+</resources>
