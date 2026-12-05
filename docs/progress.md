@@ -95,3 +95,9 @@
 - **Google Play Console 개인 개발자 등록** ($25 한 번, 신분 확인)
 - **Apple Developer Program 개인 등록** (연 $99, Apple 기기에서 신분 확인)
 - Android 비공개 테스트용 **테스터 12명의 Gmail 주소** 모으기
+
+### 저장 시점 (2026-12-05 저녁)
+- 14-1 ✅ 앱 뼈대 + Android 앱 파일(APK) 빌드 성공. 빌드용 Java 21: `C:\dev\tools\jdk-21.0.13.1+2` (사용자 폴더 `.gradle/gradle.properties` 에 지정)
+- 이 PC는 에뮬레이터 불가 (RAM 약 7GB, BIOS 가상화 꺼짐) → **BIOS 가상화 켜기** 또는 **Android 휴대폰** 필요
+- 14-2 ✅ 코드 배포 (웹 로그인 영향 없음 확인). **다음: 대표님 카카오 키 입력** — Supabase Kakao 설정의 REST API Key·Client Secret Code → `.env.local`·Vercel 에 `KAKAO_REST_API_KEY`·`KAKAO_CLIENT_SECRET`, 카카오 Redirect URI 에 `https://www.realhave.co.kr/auth/kakao/callback`·`https://realhave.vercel.app/auth/kakao/callback` 추가 → "카카오 키 입력 완료" → (Claude) 확인·재배포·웹 카카오 direct 전환·테스트
+- 대표님 진행 중: Google Play Console·Apple Developer 개인 등록, 테스터 12명 Gmail 모으기
