@@ -51,7 +51,7 @@
 
 ## 남은 일
 1. (완료) 네이버 로그인 — 2026-12-05 대표님 테스트 이상 없음. 정식 공개 전 네이버 검수 필요
-2. Apple 로그인: 하지 않기로 결정(2026-12-05), 버튼 제거. 네이버도 정식 공개 전 네이버 **검수** 필요(13단계 이후)
+2. Apple 로그인: 웹은 하지 않기로 결정(2026-12-05, 버튼 제거) → 단 iPhone 앱을 올리므로 14-3에서 추가 필요. 네이버도 정식 공개 전 네이버 **검수** 필요(13단계 이후)
 3. 미완 테스트: 신고 중 상품 수정 경고, 테스트 계정 탈퇴 후 법정 보관 기록 생성
 4. ✅ **13-3 도메인 연결·로그인 주소 설정 모두 완료** — 2026-12-05 연결 완료: https://www.realhave.co.kr (realhave.co.kr → www 308 이동, https 자동, 도메인클럽 구입·네임서버 ns1/ns2.ibrain.kr, A @ 216.198.79.1 · CNAME www 6097f573f3c18c92.vercel-dns-017.com). Vercel 프로젝트(realhave) → 왼쪽 메뉴 Domains 에 등록 (All Projects 팀 화면 아님). realhave.vercel.app 도 계속 접속됨
    - 로그인 설정 주소 추가 (2026-12-05): ✅ ① Supabase (Site URL = https://www.realhave.co.kr, Redirect URLs = localhost:3000/** · realhave.vercel.app/** · www.realhave.co.kr/**) ✅ ② 네이버 (서비스 URL www, Callback 2개 vercel.app·www) — 아이폰 첫 시도 state mismatch 1회 후 재시도 성공, 원인 표시 세분화(01be826) ✅ ③ 카카오 (Web 사이트 도메인 www 추가, 아이폰은 카카오톡 앱 승인 → Safari 복귀 방식)
@@ -76,3 +76,22 @@
 ## 참고
 - 바탕화면의 예전 `OneDrive\Desktop\REALHAVE` 폴더는 더 이상 쓰지 않습니다. 확인 후 지우셔도 됩니다.
 - 지금은 Gmail(하루 약 500통)로 발송합니다. 회원이 많아지거나 도메인을 사면 전문 발송 서비스(Resend 등)로 바꾸는 것을 검토합니다.
+
+## 14단계: 앱스토어 앱 (2026-12-05 시작)
+대표님 결정: **Android·iPhone 동시**, 스토어 개발자 계정은 **개인**, Mac 없음 → iPhone 앱은 **클라우드 빌드**(Codemagic 등)
+
+| 순서 | 내용 | 상태 |
+|---|---|---|
+| 14-1 | 앱 프로젝트 뼈대 (`mobile/` 폴더, Capacitor 8, 앱 ID `kr.co.realhave.app`, 화면 = www.realhave.co.kr, 오프라인 안내 화면) | ✅ |
+| 14-2 | 앱 안 로그인: Google은 앱 안 화면(WebView) 로그인을 막음 → 소셜 로그인은 휴대폰 브라우저에서 하고 앱으로 돌아오기(딥링크 + 일회용 로그인 토큰). 카카오도 서버 직접 연결로 통일 | |
+| 14-3 | **Apple 로그인** (iPhone 앱이면 애플 규정 4.8로 필수, Apple 개발자 등록 후) | |
+| 14-4 | 앱 기능: 채팅 **푸시 알림**(Firebase), 사진 촬영·앨범 권한 안내, 뒤로가기, 외부 링크는 브라우저로 | |
+| 14-5 | 앱 아이콘·시작 화면, 스토어용 스크린샷·설명 | |
+| 14-6 | Android: 서명 키 → 비공개 테스트(**개인 계정: 테스터 12명 × 14일**) → 정식 출시 | |
+| 14-7 | iPhone: 클라우드 빌드 → TestFlight → 심사 제출 | |
+
+대표님 준비물 (등록 승인에 며칠 걸리므로 먼저 시작):
+- **Android Studio 설치** (이 PC에서 Android 앱 만들기·테스트)
+- **Google Play Console 개인 개발자 등록** ($25 한 번, 신분 확인)
+- **Apple Developer Program 개인 등록** (연 $99, Apple 기기에서 신분 확인)
+- Android 비공개 테스트용 **테스터 12명의 Gmail 주소** 모으기
