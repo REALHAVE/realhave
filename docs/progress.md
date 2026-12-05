@@ -1,6 +1,6 @@
 # 리얼해브 진행 현황
 
-> 마지막 업데이트: 2026-12-05. 기준 설계 문서는 `docs/step1-design.md`입니다.
+> 마지막 업데이트: 2026-12-05 (13단계 완료). 기준 설계 문서는 `docs/step1-design.md`입니다.
 
 ## 완료
 
@@ -24,7 +24,7 @@
 | 12 | 소셜 로그인: 공통(버튼·/auth/callback·/signup/complete) ✅, Google ✅(테스트 사용자만), 카카오 ✅, 네이버 ✅ (2026-12-05 대표님 로그인 테스트 통과, 검수 전이라 테스트 ID만), Apple 보류 | migration 21 · 버튼 켜기: src/lib/auth/social.ts |
 | 13-1 | 홈 화면 아이콘(PWA): manifest, 세리프 R 아이콘, 아이폰 앱처럼 열기 | |
 | 13-2 | 이용약관·개인정보처리방침(**초안**)·사업자 정보·통신판매중개자 고지, 가입 동의(만 14세) | 사업자 정보는 src/lib/company.ts 한 곳 |
-| 13-4 | 보안 점검: 외부 사이트 보내기 취약점 수정, 보안 헤더, 방문자 쓰기 권한 제거, 비로그인 공격 테스트 통과 | migration 22 |
+| 13-4 | 보안 점검(Security Advisor 확인·비밀번호 8자 포함 완료): 외부 사이트 보내기 취약점 수정, 보안 헤더, 방문자 쓰기 권한 제거, 비로그인 공격 테스트 통과 | migration 22 |
 
 ## 결정 변경 (2026-11-18)
 - PASS 본인인증은 하지 않습니다. 대신 **이메일 6자리 코드 인증**을 합니다.
@@ -58,13 +58,14 @@
    - ✅ ④ Google (2026-12-05): JS 원본·브랜딩(홈페이지·/privacy·/terms, 승인 도메인 realhave.co.kr, 로고 없음)·**앱 게시 완료**. Google 화면에 supabase.co 주소가 보여 **리얼해브 서버 직접 연결로 전환**(/auth/google/start·callback, PKCE, email_verified 확인, 같은 이메일이면 기존 계정) → 'realhave.co.kr(으)로 이동' 표시. 네이버와 공용 처리 src/lib/auth/server-login.ts. Vercel 키 GOOGLE_CLIENT_ID·GOOGLE_CLIENT_SECRET(.env.local 은 비어 있음 — 대표님이 채울 예정). Google 클라이언트 리디렉션 URI: www·vercel.app /auth/google/callback (+기존 supabase 콜백은 남겨 둠). 대표님 Google·네이버 로그인 테스트 이상 없음 → **13-3 완료**
    - 나중에(선택): Google 브랜드 인증 → 'Real HAVE/리얼해브(으)로 이동' 표시 (Search Console 도메인 소유 확인 필요)
    - 연결 후 바꿀 설정: Supabase Site URL·Redirect URLs, Google 클라이언트 원본 + **브랜딩(홈페이지·/privacy·/terms·승인 도메인) → 앱 게시**, 카카오 Web 사이트 도메인, 네이버 서비스 URL·Callback
-5. **13-4 남은 대표님 확인**: Supabase Security Advisor 결과, Email 최소 비밀번호 8자
+5. ✅ **13-4 대표님 확인 완료** (2026-12-05): Security Advisor Errors 0 · Warnings 35 전부 검토 — DB 기능 34개는 의도된 설계(관리자 기능은 관리자 확인, 회원 기능은 본인 것만, 방문자용은 조회수·닉네임 중복확인 2개), 유출 비밀번호 차단 1건은 Pro 요금제 전용 → 유료 전환 시 켜기. Health Advisor 0건. Email 최소 비밀번호 8자 설정(화면도 8자+영문·숫자 검사)
 6. **오픈 전 필수 체크리스트**
    - 사업자등록번호·통신판매업 신고번호 **실제 번호로 교체** (지금 임시 0값), 고객센터 이메일·운영시간 입력 → src/lib/company.ts
    - 이용약관 **제7조(정품인증 책임 범위)** 대표님 확정 (가품 시 보상 여부)
    - 이용약관·개인정보처리방침 **변호사 검토** — 함께 확인: 중개자의 개인 간 거래 기록 보관 의무·기간(결정 17), 개인 판매자 정보 확인·제공 의무(전자상거래법 제20조)
    - 예시 상품 12개 삭제 (supabase/sample-data.sql 맨 아래 한 줄)
    - 메일 발송량(Gmail 하루 약 500통) 점검 — 필요 시 전문 발송 서비스로 교체
+   - Supabase 유료(Pro) 전환 시: Auth → 유출된 비밀번호 차단(Leaked password protection) 켜기
    - 네이버 검수 요청(네이버 로그인 켠 뒤)
 7. 나중에: 인증서류 자동 가림(OCR)
 
