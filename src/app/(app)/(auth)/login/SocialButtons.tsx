@@ -10,13 +10,13 @@ export default function SocialButtons({ next }: { next: string }) {
   const [busy, setBusy] = useState<SocialProvider | null>(null);
   const [error, setError] = useState("");
 
-  async function start(provider: SocialProvider) {
+  async function start(provider: SocialProvider, direct?: boolean) {
     setBusy(provider);
     setError("");
-    // 네이버는 Supabase 기본 지원이 없어 리얼해브 서버를 거쳐 감
-    if (provider === "naver") {
-      // eslint-disable-next-line @next/next/no-location-assign-relative-destination -- 서버 주소로 전체 이동(네이버로 다시 넘어감)
-      window.location.assign(`/auth/naver/start?next=${encodeURIComponent(next)}`);
+    // 네이버(·전환 후 Google)는 Supabase를 거치지 않고 리얼해브 서버가 직접 연결
+    if (direct) {
+      // eslint-disable-next-line @next/next/no-location-assign-relative-destination -- 서버 주소로 전체 이동(로그인 회사로 다시 넘어감)
+      window.location.assign(`/auth/${provider}/start?next=${encodeURIComponent(next)}`);
       return;
     }
     const redirectTo = `${window.location.origin}/auth/callback?next=${encodeURIComponent(next)}`;
@@ -37,7 +37,7 @@ export default function SocialButtons({ next }: { next: string }) {
       {SOCIAL_PROVIDERS.map((p) =>
         p.enabled ? (
           <button key={p.id} type="button" className={`${styles.soc} ${styles[`soc_${p.id}`]}`}
-            disabled={busy !== null} onClick={() => start(p.id)}>
+            disabled={busy !== null} onClick={() => start(p.id, p.direct)}>
             {busy === p.id ? "이동 중…" : p.label}
           </button>
         ) : (

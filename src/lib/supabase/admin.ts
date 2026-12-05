@@ -2,7 +2,7 @@ import "server-only";
 import { createClient } from "@supabase/supabase-js";
 
 // ⚠️ 모든 보안 규칙을 통과하는 "비밀 키" 연결. 서버 전용(server-only)이라 화면 코드에서는 불러올 수 없음.
-// 지금은 네이버 로그인(회원 찾기·만들기·로그인 처리)에만 사용. 다른 곳에 함부로 쓰지 말 것.
+// 지금은 서버 직접 소셜 로그인(네이버·Google: 회원 찾기·만들기·로그인 처리, src/lib/auth/server-login.ts)에만 사용. 다른 곳에 함부로 쓰지 말 것.
 export function createAdminClient() {
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
   const key = process.env.SUPABASE_SECRET_KEY;
@@ -23,5 +23,11 @@ export function serverKeyDiagnostics() {
         : "bad_format",
     NAVER_CLIENT_ID: process.env.NAVER_CLIENT_ID ? "ok" : "missing",
     NAVER_CLIENT_SECRET: process.env.NAVER_CLIENT_SECRET ? "ok" : "missing",
+    GOOGLE_CLIENT_ID: !process.env.GOOGLE_CLIENT_ID
+      ? "missing"
+      : process.env.GOOGLE_CLIENT_ID.trim().endsWith(".apps.googleusercontent.com")
+        ? "ok"
+        : "bad_format",
+    GOOGLE_CLIENT_SECRET: process.env.GOOGLE_CLIENT_SECRET ? "ok" : "missing",
   };
 }
