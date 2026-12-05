@@ -53,9 +53,10 @@
 1. (완료) 네이버 로그인 — 2026-12-05 대표님 테스트 이상 없음. 정식 공개 전 네이버 검수 필요
 2. 12단계: Apple (연 $99, 진행 여부 결정 필요). 네이버도 정식 공개 전 네이버 **검수** 필요(13단계 이후)
 3. 미완 테스트: 신고 중 상품 수정 경고, 테스트 계정 탈퇴 후 법정 보관 기록 생성
-4. **13-3 도메인 연결** — ✅ 2026-12-05 연결 완료: https://www.realhave.co.kr (realhave.co.kr → www 308 이동, https 자동, 도메인클럽 구입·네임서버 ns1/ns2.ibrain.kr, A @ 216.198.79.1 · CNAME www 6097f573f3c18c92.vercel-dns-017.com). Vercel 프로젝트(realhave) → 왼쪽 메뉴 Domains 에 등록 (All Projects 팀 화면 아님). realhave.vercel.app 도 계속 접속됨
+4. ✅ **13-3 도메인 연결·로그인 주소 설정 모두 완료** — 2026-12-05 연결 완료: https://www.realhave.co.kr (realhave.co.kr → www 308 이동, https 자동, 도메인클럽 구입·네임서버 ns1/ns2.ibrain.kr, A @ 216.198.79.1 · CNAME www 6097f573f3c18c92.vercel-dns-017.com). Vercel 프로젝트(realhave) → 왼쪽 메뉴 Domains 에 등록 (All Projects 팀 화면 아님). realhave.vercel.app 도 계속 접속됨
    - 로그인 설정 주소 추가 (2026-12-05): ✅ ① Supabase (Site URL = https://www.realhave.co.kr, Redirect URLs = localhost:3000/** · realhave.vercel.app/** · www.realhave.co.kr/**) ✅ ② 네이버 (서비스 URL www, Callback 2개 vercel.app·www) — 아이폰 첫 시도 state mismatch 1회 후 재시도 성공, 원인 표시 세분화(01be826) ✅ ③ 카카오 (Web 사이트 도메인 www 추가, 아이폰은 카카오톡 앱 승인 → Safari 복귀 방식)
-   - **다음: ④ Google** (대표님 진행 중) — A 클라이언트 승인된 JS 원본에 https://www.realhave.co.kr 추가 / B 브랜딩: 홈페이지 https://www.realhave.co.kr · /privacy · /terms, 승인된 도메인 realhave.co.kr, 로고는 비워 둠(넣으면 심사) / C 대상 → 앱 게시 → 테스트 사용자 아닌 계정으로 로그인 확인 → "Google 완료" 이면 13-3 끝
+   - ✅ ④ Google (2026-12-05): JS 원본·브랜딩(홈페이지·/privacy·/terms, 승인 도메인 realhave.co.kr, 로고 없음)·**앱 게시 완료**. Google 화면에 supabase.co 주소가 보여 **리얼해브 서버 직접 연결로 전환**(/auth/google/start·callback, PKCE, email_verified 확인, 같은 이메일이면 기존 계정) → 'realhave.co.kr(으)로 이동' 표시. 네이버와 공용 처리 src/lib/auth/server-login.ts. Vercel 키 GOOGLE_CLIENT_ID·GOOGLE_CLIENT_SECRET(.env.local 은 비어 있음 — 대표님이 채울 예정). Google 클라이언트 리디렉션 URI: www·vercel.app /auth/google/callback (+기존 supabase 콜백은 남겨 둠). 대표님 Google·네이버 로그인 테스트 이상 없음 → **13-3 완료**
+   - 나중에(선택): Google 브랜드 인증 → 'Real HAVE/리얼해브(으)로 이동' 표시 (Search Console 도메인 소유 확인 필요)
    - 연결 후 바꿀 설정: Supabase Site URL·Redirect URLs, Google 클라이언트 원본 + **브랜딩(홈페이지·/privacy·/terms·승인 도메인) → 앱 게시**, 카카오 Web 사이트 도메인, 네이버 서비스 URL·Callback
 5. **13-4 남은 대표님 확인**: Supabase Security Advisor 결과, Email 최소 비밀번호 8자
 6. **오픈 전 필수 체크리스트**
