@@ -54,7 +54,8 @@
 2. 12단계: Apple (연 $99, 진행 여부 결정 필요). 네이버도 정식 공개 전 네이버 **검수** 필요(13단계 이후)
 3. 미완 테스트: 신고 중 상품 수정 경고, 테스트 계정 탈퇴 후 법정 보관 기록 생성
 4. **13-3 도메인 연결** — ✅ 2026-12-05 연결 완료: https://www.realhave.co.kr (realhave.co.kr → www 308 이동, https 자동, 도메인클럽 구입·네임서버 ns1/ns2.ibrain.kr, A @ 216.198.79.1 · CNAME www 6097f573f3c18c92.vercel-dns-017.com). Vercel 프로젝트(realhave) → 왼쪽 메뉴 Domains 에 등록 (All Projects 팀 화면 아님). realhave.vercel.app 도 계속 접속됨
-   - **다음(대표님, 한 곳씩): ① Supabase** Authentication → URL Configuration: Site URL = https://www.realhave.co.kr, Redirect URLs 에 https://www.realhave.co.kr/** 추가(기존 vercel.app 유지) → "Supabase 완료" → ② 네이버 서비스 URL·Callback(https://www.realhave.co.kr/auth/naver/callback 추가 — 새 주소에서 네이버 로그인은 이 등록 전까지 실패) → ③ 카카오 Web 사이트 도메인 → ④ Google 승인된 JS 원본 + 브랜딩(홈페이지·/privacy·/terms·승인 도메인 realhave.co.kr) → 앱 게시
+   - 로그인 설정 주소 추가 (2026-12-05): ✅ ① Supabase (Site URL = https://www.realhave.co.kr, Redirect URLs = localhost:3000/** · realhave.vercel.app/** · www.realhave.co.kr/**) ✅ ② 네이버 (서비스 URL www, Callback 2개 vercel.app·www) — 아이폰 첫 시도 state mismatch 1회 후 재시도 성공, 원인 표시 세분화(01be826) ✅ ③ 카카오 (Web 사이트 도메인 www 추가, 아이폰은 카카오톡 앱 승인 → Safari 복귀 방식)
+   - **다음: ④ Google** (대표님 진행 중) — A 클라이언트 승인된 JS 원본에 https://www.realhave.co.kr 추가 / B 브랜딩: 홈페이지 https://www.realhave.co.kr · /privacy · /terms, 승인된 도메인 realhave.co.kr, 로고는 비워 둠(넣으면 심사) / C 대상 → 앱 게시 → 테스트 사용자 아닌 계정으로 로그인 확인 → "Google 완료" 이면 13-3 끝
    - 연결 후 바꿀 설정: Supabase Site URL·Redirect URLs, Google 클라이언트 원본 + **브랜딩(홈페이지·/privacy·/terms·승인 도메인) → 앱 게시**, 카카오 Web 사이트 도메인, 네이버 서비스 URL·Callback
 5. **13-4 남은 대표님 확인**: Supabase Security Advisor 결과, Email 최소 비밀번호 8자
 6. **오픈 전 필수 체크리스트**
