@@ -101,3 +101,10 @@
 - 이 PC는 에뮬레이터 불가 (RAM 약 7GB, BIOS 가상화 꺼짐) → **BIOS 가상화 켜기** 또는 **Android 휴대폰** 필요
 - 14-2 ✅ 코드 배포 (웹 로그인 영향 없음 확인). **다음: 대표님 카카오 키 입력** — Supabase Kakao 설정의 REST API Key·Client Secret Code → `.env.local`·Vercel 에 `KAKAO_REST_API_KEY`·`KAKAO_CLIENT_SECRET`, 카카오 Redirect URI 에 `https://www.realhave.co.kr/auth/kakao/callback`·`https://realhave.vercel.app/auth/kakao/callback` 추가 → "카카오 키 입력 완료" → (Claude) 확인·재배포·웹 카카오 direct 전환·테스트
 - 대표님 진행 중: Google Play Console·Apple Developer 개인 등록, 테스터 12명 Gmail 모으기
+
+### 저장 시점 (2026-12-06)
+- 에뮬레이터 사용 가능: BIOS 가상화 켬 + 구글 공식 에뮬레이터 드라이버(AEHD, `C:\dev\tools\aehd`) 설치. 가상 폰 `Medium_Phone_API_37.0`
+- 14-2 ✅ 앱 실행·로그인 화면·브라우저 열림·앱 복귀 확인, **대표님 에뮬레이터 Google 앱 로그인 이상 없음**
+- 카카오 키 입력 완료 → 카카오도 서버 직접 연결로 전환(웹·앱 공통). **확인 대기: 웹 카카오 로그인(기존 계정 그대로인지), 앱 카카오·네이버 로그인**
+- 대표님 PC `.env.local` 의 GOOGLE_*·KAKAO_* 칸은 아직 비어 있음(실제 사이트 영향 없음)
+- 다음: 14-4 푸시 알림(Android 먼저, Firebase) / 14-3 Apple 로그인(Apple 개발자 등록 후)
