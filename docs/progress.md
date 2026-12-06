@@ -108,3 +108,11 @@
 - 카카오 키 입력 완료 → 카카오도 서버 직접 연결로 전환(웹·앱 공통). ✅ 웹 카카오, 앱 카카오·네이버 로그인 대표님 확인 완료 → **14-2 완료**
 - 대표님 PC `.env.local` 의 GOOGLE_*·KAKAO_* 칸은 아직 비어 있음(실제 사이트 영향 없음)
 - 다음: 14-4 푸시 알림(Android 먼저, Firebase) / 14-3 Apple 로그인(Apple 개발자 등록 후)
+
+### 저장 시점 (2026-12-06 저녁)
+- 14-4 ✅ 채팅 푸시 알림 (Android): Firebase 프로젝트 `realhave-5c307`, migration 23 적용, Vercel `FIREBASE_SERVICE_ACCOUNT`(Secret) 입력. 대표님 에뮬레이터에서 알림 수신·누르면 채팅방 이동 확인. iPhone 알림은 Apple 개발자 등록 후 APNs 키를 Firebase 에 올려야 함
+- Vercel 카카오 두 키 Secret 전환 완료, 서버 키 8개 모두 ok
+- 14-5 ✅ 앱 아이콘·시작 화면(와인색 R), 뒤로가기, 사진 권한 문구. 스토어 스크린샷·설명은 14-6 때
+- 정리 권장: 다운로드 폴더의 `realhave-5c307-firebase-adminsdk-….json` 삭제(Vercel·.env.local 에 이미 들어감)
+- **다음: 대표님 Google Play Console 개인 가입**($25, 신분증 확인, Android 기기 확인) → "Play Console 열림" → 14-6 (출시용 서명 키·AAB, 스토어 설명·스크린샷, 비공개 테스트 트랙)
+- 대표님 준비: 테스터 12명 Gmail(Android 사용자, 14일간 설치 유지), Apple Developer 개인 가입($99)
