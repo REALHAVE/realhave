@@ -83,7 +83,7 @@
 | 순서 | 내용 | 상태 |
 |---|---|---|
 | 14-1 | 앱 프로젝트 뼈대 (`mobile/` 폴더, Capacitor 8, 앱 ID `kr.co.realhave.app`, 화면 = www.realhave.co.kr, 오프라인 안내 화면) | ✅ |
-| 14-2 | 앱 안 로그인: 소셜 로그인은 휴대폰 브라우저에서 → 앱으로 복귀(kr.co.realhave.app://auth?code=…, 3분·1회·앱 비밀값 묶음, /auth/app-login). 카카오 서버 직접 연결 코드(/auth/kakao) 배포 — **대표님 카카오 키 입력 대기** → 웹도 카카오 direct 로 전환 | 코드 ✅ (실기기 테스트는 Android 폰/에뮬레이터 필요) |
+| 14-2 | 앱 안 로그인: 소셜 로그인은 휴대폰 브라우저에서 → 앱으로 복귀(kr.co.realhave.app://auth?code=…, 3분·1회·앱 비밀값 묶음, /auth/app-login). 카카오·네이버·Google 모두 서버 직접 연결(카카오 2026-12-06 전환, KAKAO_REST_API_KEY·KAKAO_CLIENT_SECRET). 에뮬레이터: BIOS 가상화 + AEHD 드라이버(C:dev	oolsehd) 설치 → 앱 실행·Google 앱 로그인 대표님 확인 | ✅ (카카오·네이버 앱 로그인 확인 대기) |
 | 14-3 | **Apple 로그인** (iPhone 앱이면 애플 규정 4.8로 필수, Apple 개발자 등록 후) | |
 | 14-4 | 앱 기능: 채팅 **푸시 알림**(Firebase), 사진 촬영·앨범 권한 안내, 뒤로가기, 외부 링크는 브라우저로 | |
 | 14-5 | 앱 아이콘·시작 화면, 스토어용 스크린샷·설명 | |
