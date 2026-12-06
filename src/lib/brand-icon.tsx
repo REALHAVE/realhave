@@ -20,9 +20,13 @@ async function loadSerifR(): Promise<ArrayBuffer | null> {
 
 // 리얼해브 앱 아이콘: 와인색 바탕 + 크림색 세리프 "R" + 브라스 테두리
 // safe: 안드로이드 "마스크" 아이콘용 넓은 여백, rounded: 탭 아이콘용 둥근 모서리
-export async function brandIcon(size: number, { safe = false, rounded = false } = {}) {
+// padRatio: 여백 비율 직접 지정(앱 시작 화면처럼 가운데 작게), transparent: 바탕 없이(앱 아이콘 앞면 그림)
+export async function brandIcon(
+  size: number,
+  { safe = false, rounded = false, padRatio, transparent = false }: { safe?: boolean; rounded?: boolean; padRatio?: number; transparent?: boolean } = {},
+) {
   const font = await loadSerifR();
-  const pad = size * (safe ? 0.16 : 0.07); // 아이폰이 모서리를 깎아도 테두리가 안 잘리게
+  const pad = size * (padRatio ?? (safe ? 0.16 : 0.07)); // 아이폰이 모서리를 깎아도 테두리가 안 잘리게
   const inner = size - pad * 2;
   return new ImageResponse(
     (
@@ -33,7 +37,7 @@ export async function brandIcon(size: number, { safe = false, rounded = false } 
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
-          background: "#4D1437",
+          background: transparent ? "transparent" : "#4D1437",
           borderRadius: rounded ? size * 0.22 : 0,
         }}
       >
