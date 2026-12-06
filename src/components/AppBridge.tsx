@@ -1,14 +1,17 @@
 "use client";
 
 import { useEffect } from "react";
-import { isNativeApp, registerAppUrlHandler, registerPushHandlers } from "@/lib/native-app";
+import { hideSplash, isNativeApp, registerAppUrlHandler, registerPushHandlers } from "@/lib/native-app";
 import { createClient } from "@/lib/supabase/client";
 
 // 리얼해브 앱 안에서만 동작 (일반 브라우저에서는 아무것도 하지 않음)
 //  · 휴대폰 브라우저에서 로그인하고 앱으로 돌아오는 링크 처리
 //  · 로그인한 회원이면 푸시 알림 권한 요청 + 이 휴대폰 알림 주소 등록, 알림 누르면 채팅방 열기
 export default function AppBridge() {
-  useEffect(() => registerAppUrlHandler(), []);
+  useEffect(() => {
+    hideSplash();
+    return registerAppUrlHandler();
+  }, []);
 
   useEffect(() => {
     if (!isNativeApp()) return;

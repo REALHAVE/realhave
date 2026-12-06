@@ -7,6 +7,7 @@ type CapacitorGlobal = {
   isNativePlatform?: () => boolean;
   getPlatform?: () => string;
   Plugins?: {
+    SplashScreen?: { hide: (o?: { fadeOutDuration?: number }) => Promise<void> };
     Browser?: { open: (o: { url: string; presentationStyle?: string }) => Promise<void>; close: () => Promise<void> };
     App?: {
       addListener: (event: "appUrlOpen", cb: (e: { url: string }) => void) => Promise<Listener> | Listener;
@@ -148,4 +149,9 @@ export function registerPushHandlers(register: RegisterFn): () => void {
     removed = true;
     listeners.forEach((l) => l.remove());
   };
+}
+
+// 앱 시작 화면(와인색 R 로고)을 화면이 다 뜬 뒤에 닫기 (안 불려도 5초 뒤 자동으로 닫힘)
+export function hideSplash() {
+  void cap()?.Plugins?.SplashScreen?.hide({ fadeOutDuration: 250 }).catch(() => {});
 }

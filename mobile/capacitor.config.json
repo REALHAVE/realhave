@@ -5,7 +5,10 @@
   "server": {
     "url": "https://www.realhave.co.kr",
     "cleartext": false,
-    "allowNavigation": ["www.realhave.co.kr", "realhave.co.kr"],
+    "allowNavigation": [
+      "www.realhave.co.kr",
+      "realhave.co.kr"
+    ],
     "errorPath": "offline.html"
   },
   "android": {
@@ -13,5 +16,16 @@
   },
   "ios": {
     "contentInset": "never"
+  },
+  "backgroundColor": "#FFFDF9",
+  "plugins": {
+    "SplashScreen": {
+      "launchShowDuration": 5000,
+      "launchAutoHide": true,
+      "launchFadeOutDuration": 250,
+      "backgroundColor": "#4D1437",
+      "showSpinner": false,
+      "androidScaleType": "CENTER_CROP"
+    }
   }
 }

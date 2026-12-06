@@ -6,7 +6,7 @@
   "scripts": {
     "sync": "cap sync",
     "android": "cap open android",
-    "assets": "capacitor-assets generate --iconBackgroundColor \"#4A1A35\" --iconBackgroundColorDark \"#4A1A35\" --splashBackgroundColor \"#4A1A35\" --splashBackgroundColorDark \"#4A1A35\""
+    "assets": "capacitor-assets generate --iconBackgroundColor \"#4D1437\" --iconBackgroundColorDark \"#4D1437\" --splashBackgroundColor \"#4D1437\" --splashBackgroundColorDark \"#4D1437\""
   },
   "dependencies": {
     "@capacitor-firebase/messaging": "^8.7.0",
@@ -15,6 +15,7 @@
     "@capacitor/browser": "^8.0.0",
     "@capacitor/core": "^8.3.0",
     "@capacitor/ios": "^8.3.0",
+    "@capacitor/splash-screen": "^8.0.2",
     "firebase": "^12.19.0"
   },
   "devDependencies": {
