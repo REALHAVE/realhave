@@ -9,11 +9,13 @@
     "assets": "capacitor-assets generate --iconBackgroundColor \"#4A1A35\" --iconBackgroundColorDark \"#4A1A35\" --splashBackgroundColor \"#4A1A35\" --splashBackgroundColorDark \"#4A1A35\""
   },
   "dependencies": {
+    "@capacitor-firebase/messaging": "^8.7.0",
     "@capacitor/android": "^8.3.0",
     "@capacitor/app": "^8.0.0",
     "@capacitor/browser": "^8.0.0",
     "@capacitor/core": "^8.3.0",
-    "@capacitor/ios": "^8.3.0"
+    "@capacitor/ios": "^8.3.0",
+    "firebase": "^12.19.0"
   },
   "devDependencies": {
     "@capacitor/assets": "^3.0.5",

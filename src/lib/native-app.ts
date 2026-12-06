@@ -12,6 +12,16 @@ type CapacitorGlobal = {
       addListener: (event: "appUrlOpen", cb: (e: { url: string }) => void) => Promise<Listener> | Listener;
       getLaunchUrl: () => Promise<{ url?: string } | undefined>;
     };
+    // @capacitor-firebase/messaging (앱 푸시 알림)
+    FirebaseMessaging?: {
+      requestPermissions: () => Promise<{ receive: string }>;
+      getToken: () => Promise<{ token: string }>;
+      createChannel?: (o: { id: string; name: string; description?: string; importance?: number; visibility?: number }) => Promise<void>;
+      addListener: (
+        event: "notificationActionPerformed" | "tokenReceived",
+        cb: (e: { token?: string; notification?: { data?: Record<string, unknown> } }) => void,
+      ) => Promise<Listener> | Listener;
+    };
   };
 };
 
@@ -83,5 +93,59 @@ export function registerAppUrlHandler(): () => void {
   return () => {
     removed = true;
     listener?.remove();
+  };
+}
+
+// ── 푸시 알림 ─────────────────────────────────────────────────────────────
+// 로그인한 회원이 앱을 열면: 알림 권한 요청 → 이 휴대폰의 알림 주소를 내 계정에 등록
+// 알림을 누르면: 그 채팅방으로 이동. 로그아웃하면 서버가 push_token 쿠키로 이 휴대폰 주소를 해제
+export const PUSH_TOKEN_COOKIE = "push_token";
+
+type RegisterFn = (token: string, platform: "android" | "ios") => Promise<boolean>;
+
+export function registerPushHandlers(register: RegisterFn): () => void {
+  const c = cap();
+  const fm = c?.Plugins?.FirebaseMessaging;
+  if (!c || !fm) return () => {};
+  const platform = c.getPlatform?.() === "ios" ? "ios" : "android";
+  const listeners: Listener[] = [];
+  let removed = false;
+  const keep = (l: Promise<Listener> | Listener) =>
+    Promise.resolve(l).then((x) => {
+      if (removed) void x.remove();
+      else listeners.push(x);
+    });
+
+  const save = async (token: string | undefined) => {
+    if (!token) return;
+    if (await register(token, platform)) {
+      document.cookie = `${PUSH_TOKEN_COOKIE}=${encodeURIComponent(token)}; Path=/; Max-Age=31536000; Secure; SameSite=Lax`;
+    }
+  };
+
+  keep(
+    fm.addListener("notificationActionPerformed", (e) => {
+      const url = e.notification?.data?.url;
+      // 우리 사이트 안의 채팅 화면만 (외부 주소로 보내는 알림은 무시)
+      if (typeof url === "string" && /^\/chat\/[0-9a-f-]{36}$/i.test(url)) location.assign(url);
+    }),
+  );
+  keep(fm.addListener("tokenReceived", (e) => void save(e.token)));
+
+  (async () => {
+    try {
+      await fm.createChannel?.({ id: "chat", name: "채팅", description: "새 채팅 메시지 알림", importance: 4, visibility: 1 });
+      const perm = await fm.requestPermissions();
+      if (perm.receive !== "granted") return;
+      const { token } = await fm.getToken();
+      await save(token);
+    } catch {
+      // 알림을 못 켜도 앱 사용에는 지장 없음
+    }
+  })();
+
+  return () => {
+    removed = true;
+    listeners.forEach((l) => l.remove());
   };
 }

@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "236051767314",
+    "project_id": "realhave-5c307",
+    "storage_bucket": "realhave-5c307.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:236051767314:android:e3b1858ffdfbd678a278cb",
+        "android_client_info": {
+          "package_name": "kr.co.realhave.app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDXDX0xhWdsr5UgyeKREcdcEzC58cEfcZw"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

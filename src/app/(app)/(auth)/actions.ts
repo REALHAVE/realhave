@@ -1,5 +1,6 @@
 "use server";
 
+import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import {
@@ -176,6 +177,13 @@ export async function resetPassword(_: FormState, form: FormData): Promise<FormS
 // ---------------------------------------------------------------------
 export async function logout() {
   const supabase = await createClient();
+  // 앱에서 로그아웃하면 이 휴대폰으로 오던 채팅 알림도 끔 (다른 사람이 같은 휴대폰을 쓸 때 대비)
+  const jar = await cookies();
+  const pushToken = jar.get("push_token")?.value;
+  if (pushToken) {
+    await supabase.rpc("unregister_push_token", { p_token: decodeURIComponent(pushToken) });
+    jar.delete("push_token");
+  }
   await supabase.auth.signOut();
   redirect("/mypage");
 }
