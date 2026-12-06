@@ -86,7 +86,7 @@
 | 14-2 | 앱 안 로그인: 소셜 로그인은 휴대폰 브라우저에서 → 앱으로 복귀(kr.co.realhave.app://auth?code=…, 3분·1회·앱 비밀값 묶음, /auth/app-login). 카카오·네이버·Google 모두 서버 직접 연결(카카오 2026-12-06 전환, KAKAO_REST_API_KEY·KAKAO_CLIENT_SECRET). 에뮬레이터: BIOS 가상화 + AEHD 드라이버(C:dev	oolsehd) 설치 → 앱 실행·Google 앱 로그인 대표님 확인 | ✅ 2026-12-06 대표님 확인: 웹 카카오, 앱 카카오·네이버·Google 모두 이상 없음 |
 | 14-3 | **Apple 로그인** (iPhone 앱이면 애플 규정 4.8로 필수, Apple 개발자 등록 후) | |
 | 14-4 | 채팅 **푸시 알림** (Firebase 프로젝트 realhave-5c307, migration 23 push_tokens·push_sent·메시지 트리거→/api/push/message→FCM v1, Vercel FIREBASE_SERVICE_ACCOUNT=base64 JSON, 로그아웃 시 해제). iPhone 알림은 Apple 개발자 등록 후 APNs 키 연결 필요. 남은 앱 기능: 뒤로가기 버튼, 사진 권한 안내 | ✅ Android 2026-12-06 대표님 확인(알림 수신·누르면 채팅방) |
-| 14-5 | 앱 아이콘·시작 화면, 스토어용 스크린샷·설명 | |
+| 14-5 | 앱 아이콘·시작 화면(와인색 R 로고, 원본 /pwa-icon/app-icon·app-fg·app-splash → mobile/assets → `npm run assets`), 화면이 뜨면 시작 화면 닫기(@capacitor/splash-screen, 최대 5초), 뒤로가기=이전 화면 확인, 사진 고르기(Android 권한 불필요·iPhone 카메라/사진 안내 문구). 남은 것: 스토어 스크린샷·설명(Play Console 등록 후 14-6과 함께) | ✅ 2026-12-06 에뮬레이터 확인 |
 | 14-6 | Android: 서명 키 → 비공개 테스트(**개인 계정: 테스터 12명 × 14일**) → 정식 출시 | |
 | 14-7 | iPhone: 클라우드 빌드 → TestFlight → 심사 제출 | |
 
