@@ -121,3 +121,11 @@
 - Play Console: **개인 계정으로 확정**(조직 계정의 D-U-N-S 불필요). 가입 진행 중 — 남은 것: **가족 Android 휴대폰 빌려 기기 확인**(계정 추가 → Play Console 앱 로그인 → 확인 후 앱·계정 삭제)
 - 에뮬레이터는 기기 확인에 쓰지 않기로 함(Play 스토어 로그인 안 함)
 - 다음: "Play Console 열림" → 14-6
+
+### 저장 시점 (2026-12-08 오후)
+- 브랜드 추가: migration 24(패션 40개) · 25(가구·가전·아이웨어·키즈 41개) 대표님 실행 완료 → **총 91개**, 사이트 A-Z 확인. 인기브랜드 9칸은 그대로
+  - 확인 필요: MONCLER '몽클레어' ↔ MONCLER ENFANT '몽클레르 앙팡' 표기 통일 여부
+  - 제안 보류: 리빙(가구·가전)·아이웨어·키즈 카테고리 추가 여부
+- 로그인 화면 "아이디 저장"(이 기기 localStorage 에 이메일만, 비밀번호는 저장 안 함) + 비밀번호 관리자 자동 저장·입력(autocomplete username/current-password). 배포 948c358. 대표님 직접 확인 전
+  - iPhone 앱 암호 자동 입력은 14-7 때 associated domains(webcredentials) 필요
+- 다음: 대표님 Play Console 개인 가입 → 가족 Android 폰으로 기기 확인 → "Play Console 열림" → 14-6
