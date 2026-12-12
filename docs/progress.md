@@ -87,7 +87,7 @@
 | 14-3 | **Apple 로그인** (iPhone 앱이면 애플 규정 4.8로 필수, Apple 개발자 등록 후) | |
 | 14-4 | 채팅 **푸시 알림** (Firebase 프로젝트 realhave-5c307, migration 23 push_tokens·push_sent·메시지 트리거→/api/push/message→FCM v1, Vercel FIREBASE_SERVICE_ACCOUNT=base64 JSON, 로그아웃 시 해제). iPhone 알림은 Apple 개발자 등록 후 APNs 키 연결 필요. 남은 앱 기능: 뒤로가기 버튼, 사진 권한 안내 | ✅ Android 2026-12-06 대표님 확인(알림 수신·누르면 채팅방) |
 | 14-5 | 앱 아이콘·시작 화면(와인색 R 로고, 원본 /pwa-icon/app-icon·app-fg·app-splash → mobile/assets → `npm run assets`), 화면이 뜨면 시작 화면 닫기(@capacitor/splash-screen, 최대 5초), 뒤로가기=이전 화면 확인, 사진 고르기(Android 권한 불필요·iPhone 카메라/사진 안내 문구). 남은 것: 스토어 스크린샷·설명(Play Console 등록 후 14-6과 함께) | ✅ 2026-12-06 에뮬레이터 확인 |
-| 14-6 | Android: 서명 키 → 비공개 테스트(**개인 계정: 테스터 12명 × 14일**) → 정식 출시 | |
+| 14-6 | Android: 서명 키(C:/dev/realhave-keys, 업로드 키 alias upload, Play 앱 서명 동의) → AAB → 앱 설정·스토어 등록정보 → 비공개 테스트(**개인 계정: 테스터 12명 × 14일**) → 정식 출시 | 🔄 진행 중 |
 | 14-7 | iPhone: 클라우드 빌드 → TestFlight → 심사 제출 | |
 
 대표님 준비물 (등록 승인에 며칠 걸리므로 먼저 시작):
@@ -129,3 +129,11 @@
 - 로그인 화면 "아이디 저장"(이 기기 localStorage 에 이메일만, 비밀번호는 저장 안 함) + 비밀번호 관리자 자동 저장·입력(autocomplete username/current-password). 배포 948c358. 대표님 직접 확인 전
   - iPhone 앱 암호 자동 입력은 14-7 때 associated domains(webcredentials) 필요
 - 다음: 대표님 Play Console 개인 가입 → 가족 Android 폰으로 기기 확인 → "Play Console 열림" → 14-6
+
+### 저장 시점 (2026-12-12)
+- **Play Console 개인 계정 열림** (계정 이름 realhave). **앱 만들기 완료**: 리얼해브, 패키지 `kr.co.realhave.app`, 한국어, 앱·무료, Play 앱 서명 동의(Google 생성 키)
+- 출시용 업로드 키 생성: **`C:\dev\realhave-keys`** (프로젝트 밖, GitHub 안 올라감 — `realhave-upload.jks` + `keystore.properties`(비밀번호)). **대표님 USB·개인 클라우드 백업 필요**
+- 출시용 앱 파일: `C:\dev\realhave-keys\upload\리얼해브-1.0(1).aab` (versionCode 1, 서명 확인). 다시 만들기: `cd mobile/android && ./gradlew.bat bundleRelease` (JAVA_HOME=JDK21)
+- 개인정보처리방침에 앱 알림(푸시 토큰·Firebase) 추가 배포(64db20b)
+- **대표님 진행 중: 앱 설정 1차** — 개인정보처리방침 URL `/privacy`, 광고 없음, 광고 ID 아니요, 타겟층 18세 이상, 정부 앱·금융·건강 아니요, **앱 액세스(심사용 이메일 계정 새로 만들어 입력)** → "앱 설정 1차 완료"
+- 다음: 콘텐츠 등급 설문·데이터 보안 답 정리 → 스토어 등록정보(설명·아이콘 512·그래픽 1024×500·스크린샷) → 비공개 테스트 트랙(테스터 12명, AAB 업로드)
