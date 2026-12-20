@@ -38,7 +38,7 @@ export async function listWishlist(userId: string): Promise<ProductCard[]> {
   if (ids.length === 0) return [];
 
   const { data } = await supabase
-    .from("product_cards")
+    .from("member_product_cards")
     .select(
       "id, seller_id, title, price, condition_grade, size, status, auth_status, bumped_at, is_new, " +
         "brand_id, brand_name, category_id, category_name, top_category_id, top_category_name, " +

@@ -127,8 +127,9 @@ type ListFilter = {
 
 export async function listProducts(filter: ListFilter = {}) {
   const supabase = await createClient();
+  // 회원 화면용 목록: 차단 관계인 회원의 상품은 관리자 계정이어도 빠짐
   let q = supabase
-    .from("product_cards")
+    .from("member_product_cards")
     .select(CARD_COLUMNS, { count: "exact" })
     .eq("auth_status", "approved")
     .eq("status", "on_sale");
@@ -158,7 +159,7 @@ export async function getProductDetail(id: string) {
   const supabase = await createClient();
 
   const [card, extra, images, colors, trades] = await Promise.all([
-    supabase.from("product_cards").select(CARD_COLUMNS).eq("id", id).maybeSingle(),
+    supabase.from("member_product_cards").select(CARD_COLUMNS).eq("id", id).maybeSingle(),
     supabase.from("products").select("description").eq("id", id).maybeSingle(),
     supabase
       .from("product_images")
