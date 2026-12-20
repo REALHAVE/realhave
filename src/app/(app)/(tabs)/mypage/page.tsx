@@ -117,7 +117,7 @@ async function MyPageContent() {
         ))}
       </div>
 
-      <Menu items={[...MENU_COMMON, { label: "탈퇴하기", href: "/withdraw" }]} />
+      <Menu items={[...MENU_COMMON, { label: "차단 관리", href: "/blocks" }, { label: "탈퇴하기", href: "/withdraw" }]} />
 
       <form action={logout}>
         <button className={styles.logout}>로그아웃</button>

@@ -13,10 +13,12 @@ export default function ChatRoom({
   roomId,
   myId,
   initial,
+  lockedMessage,
 }: {
   roomId: string;
   myId: string;
   initial: ChatMessage[];
+  lockedMessage?: string; // 차단된 방: 입력창 대신 이 안내를 보여 줌
 }) {
   const [messages, setMessages] = useState<ChatMessage[]>(initial);
   const [text, setText] = useState("");
@@ -210,6 +212,9 @@ export default function ChatRoom({
 
       {error && <p className={styles.sendError}>{error}</p>}
 
+      {lockedMessage ? (
+        <div className={styles.blockedBar}>{lockedMessage}</div>
+      ) : (
       <form
         className={styles.composer}
         onSubmit={(e) => {
@@ -245,12 +250,13 @@ export default function ChatRoom({
           전송
         </button>
       </form>
+      )}
     </>
   );
 }
 
 function friendly(message?: string) {
   if (message && /row-level security|violates/i.test(message))
-    return "메시지를 보낼 수 없어요. (이용이 제한된 계정이거나 대화 상대가 아니에요)";
+    return "메시지를 보낼 수 없어요. (이용이 제한된 계정이거나, 대화할 수 없는 상대예요)";
   return message && /[가-힣]/.test(message) ? message : "메시지를 보내지 못했어요. 다시 시도해 주세요.";
 }

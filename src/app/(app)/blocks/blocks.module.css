@@ -1,0 +1,74 @@
+/* 차단 관리 목록 + 채팅방 차단 확인 상자 */
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 20px;
+  border-bottom: 1px solid var(--line);
+}
+
+.name {
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.date {
+  display: block;
+  margin-top: 2px;
+  font-size: 11.5px;
+  color: var(--ink-soft);
+}
+
+.pill {
+  flex-shrink: 0;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ink-soft);
+  padding: 6px 12px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--paper);
+}
+
+.pill:disabled {
+  opacity: 0.6;
+}
+
+.help {
+  padding: 4px 20px 14px;
+  font-size: 12.5px;
+  color: var(--ink-soft);
+  line-height: 1.7;
+}
+
+/* 채팅방 위 "차단하시겠어요?" 상자 */
+.confirm {
+  margin: 8px 20px 4px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 1px solid #e3d6e6;
+  background: #f8f3f6;
+  font-size: 12.5px;
+  line-height: 1.6;
+}
+
+.confirm p {
+  margin-bottom: 8px;
+}
+
+.confirm button {
+  font-size: 12.5px;
+  font-weight: 700;
+  padding: 7px 14px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.confirm button[data-primary] {
+  background: var(--wine);
+  border-color: var(--wine);
+  color: var(--paper);
+}

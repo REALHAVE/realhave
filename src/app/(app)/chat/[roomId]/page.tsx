@@ -2,7 +2,9 @@ import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { Suspense } from "react";
 import SubTopBar from "@/components/SubTopBar";
+import BlockButton from "@/app/(app)/blocks/BlockButton";
 import { getSessionUser } from "@/lib/auth/session";
+import { getRoomBlockState } from "@/lib/blocks";
 import { productImageUrl } from "@/lib/catalog-url";
 import { getMyRoomReport, getRoom, REPORT_REASON_NAME } from "@/lib/chat";
 import { formatPrice } from "@/lib/format";
@@ -18,14 +20,25 @@ async function Content({ params }: { params: PageProps<"/chat/[roomId]">["params
   const room = await getRoom(roomId, user.id);
   if (!room) notFound();
   // 내가 이 대화를 신고했다면 (신고자 본인에게만 보임)
-  const myReport = await getMyRoomReport(room.id, user.id);
+  // 차단 상태: 내가 차단함 / 상대가 차단함 (상대 쪽 차단은 이유를 밝히지 않음)
+  const [myReport, blockState] = await Promise.all([getMyRoomReport(room.id, user.id), getRoomBlockState(room.id)]);
 
   return (
     <>
       <div className={styles.roomHead}>
         <div style={{ position: "relative" }}>
           <SubTopBar title={room.otherNickname} fallback="/chat" />
-          <Link href={`/report?room=${room.id}`} className={styles.reportLink}>신고</Link>
+          <div className={styles.headActions}>
+            <BlockButton
+              userId={room.otherId}
+              nickname={room.otherNickname}
+              blocked={blockState === "i_blocked"}
+              roomId={room.id}
+              className={styles.reportLink}
+              confirmClassName={styles.blockPop}
+            />
+            <Link href={`/report?room=${room.id}`} className={styles.reportLink}>신고</Link>
+          </div>
         </div>
         {room.product && (
           <Link href={`/products/${room.productId}`} className={styles.productBar}>
@@ -63,7 +76,18 @@ async function Content({ params }: { params: PageProps<"/chat/[roomId]">["params
         </p>
       </div>
 
-      <ChatRoom roomId={room.id} myId={user.id} initial={room.messages} />
+      <ChatRoom
+        roomId={room.id}
+        myId={user.id}
+        initial={room.messages}
+        lockedMessage={
+          blockState === "i_blocked"
+            ? "차단한 회원이에요. 대화하려면 위의 '차단 해제'를 눌러 주세요."
+            : blockState === "blocked"
+              ? "대화할 수 없는 상대예요."
+              : undefined
+        }
+      />
     </>
   );
 }

@@ -139,6 +139,7 @@ export async function getRoom(roomId: string, userId: string) {
     id: room.id as string,
     productId: room.product_id as string,
     iAmSeller: room.seller_id === userId,
+    otherId: otherId as string,
     otherNickname: (other.data?.nickname as string | undefined) ?? "(알 수 없음)",
     product: info
       ? {

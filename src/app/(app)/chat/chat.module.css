@@ -291,11 +291,77 @@
   z-index: 11;
 }
 
-.reportLink {
+/* 채팅방 위 오른쪽: 차단 · 신고 */
+.headActions {
   position: absolute;
   right: 20px;
   top: 50%;
   transform: translateY(-50%);
+  display: flex;
+  gap: 6px;
+  z-index: 12;
+}
+
+.headActions button {
+  background: var(--paper);
+  font: inherit;
+  cursor: pointer;
+}
+
+/* "차단할까요?" 확인 상자 (버튼 아래로 펼쳐짐) */
+.blockPop {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  width: min(300px, calc(100vw - 40px));
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 1px solid #e3d6e6;
+  background: var(--paper);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12);
+  font-size: 12.5px;
+  line-height: 1.6;
+  text-align: left;
+}
+
+.blockPop p {
+  margin-bottom: 8px;
+}
+
+.blockPop button {
+  font-size: 12.5px;
+  font-weight: 700;
+  padding: 7px 14px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.blockPop button[data-primary] {
+  background: var(--wine);
+  border-color: var(--wine);
+  color: var(--paper);
+}
+
+/* 차단된 채팅방: 입력창 대신 안내 */
+.blockedBar {
+  position: fixed;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: var(--app-max-width);
+  background: #f4f1ee;
+  border-top: 1px solid var(--line);
+  padding: 16px 20px calc(16px + env(safe-area-inset-bottom));
+  text-align: center;
+  font-size: 13px;
+  color: var(--ink-soft);
+  font-weight: 600;
+}
+
+.reportLink {
   font-size: 12px;
   font-weight: 700;
   color: var(--ink-soft);
