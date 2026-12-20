@@ -302,9 +302,10 @@
   z-index: 12;
 }
 
+/* 차단 버튼을 옆의 "신고" 링크와 똑같은 모양으로 (글꼴 크기·굵기는 .reportLink 그대로) */
 .headActions button {
   background: var(--paper);
-  font: inherit;
+  font-family: inherit;
   cursor: pointer;
 }
 
@@ -362,8 +363,11 @@
 }
 
 .reportLink {
+  display: inline-block;
   font-size: 12px;
   font-weight: 700;
+  line-height: 1.4;
+  white-space: nowrap;
   color: var(--ink-soft);
   padding: 6px 10px;
   border: 1px solid var(--line);
