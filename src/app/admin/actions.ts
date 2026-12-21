@@ -210,6 +210,38 @@ export async function saveCategory(_: AdminState, form: FormData): Promise<Admin
   return { message: id ? "카테고리를 수정했어요." : "카테고리를 추가했어요." };
 }
 
+// 카테고리 순서 바꾸기: 같은 단계(대분류끼리 / 같은 대분류의 소분류끼리)에서 한 칸 위·아래로
+export async function moveCategory(id: string, dir: "up" | "down"): Promise<AdminState> {
+  if (!isUuid(id) || (dir !== "up" && dir !== "down")) return { error: "잘못된 요청입니다." };
+  const supabase = await createClient();
+  const { data: me } = await supabase.from("categories").select("parent_id").eq("id", id).maybeSingle();
+  if (!me) return { error: "카테고리를 찾을 수 없어요." };
+  let q = supabase.from("categories").select("id, sort_order").order("sort_order").order("created_at");
+  q = me.parent_id ? q.eq("parent_id", me.parent_id) : q.is("parent_id", null);
+  const { data: siblings, error: listErr } = await q;
+  if (listErr || !siblings) return { error: "순서를 불러오지 못했어요." };
+
+  const list = siblings as { id: string; sort_order: number }[];
+  const i = list.findIndex((c) => c.id === id);
+  const j = dir === "up" ? i - 1 : i + 1;
+  if (i < 0 || j < 0 || j >= list.length) return {};
+  [list[i], list[j]] = [list[j], list[i]];
+
+  // 10, 20, 30… 으로 다시 매김 (바뀐 것만 저장)
+  const changes = list
+    .map((c, k) => ({ id: c.id, order: (k + 1) * 10, old: c.sort_order }))
+    .filter((c) => c.order !== c.old);
+  const results = await Promise.all(
+    changes.map((c) => supabase.from("categories").update({ sort_order: c.order }).eq("id", c.id)),
+  );
+  const failed = results.find((r) => r.error);
+  if (failed?.error) return { error: friendly(failed.error.message, "순서를 바꾸지 못했어요.") };
+  revalidatePath("/admin/catalog");
+  revalidatePath("/category");
+  revalidatePath("/");
+  return {};
+}
+
 // 숨김/보이기 (상품이 연결돼 있을 수 있어 삭제 대신 숨김)
 export async function toggleCatalogActive(kind: "brand" | "category", id: string, active: boolean): Promise<AdminState> {
   if (!isUuid(id)) return { error: "잘못된 요청입니다." };

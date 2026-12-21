@@ -23,6 +23,7 @@ async function Content({ params, searchParams }: PageProps<"/mystory/[id]">) {
   return (
     <>
       {sp.created === "1" && <p className={styles.flash}>나의옷장에 저장했어요. 이 기록은 나만 볼 수 있어요.</p>}
+      {sp.updated === "1" && <p className={styles.flash}>기록을 수정했어요.</p>}
 
       <div className={styles.gallery}>
         {s.photos.map((p) => (
@@ -78,6 +79,9 @@ async function Content({ params, searchParams }: PageProps<"/mystory/[id]">) {
             판매하기
           </Link>
         )}
+        <Link href={`/mystory/${s.id}/edit`} className={styles.lineBtn}>
+          기록 수정
+        </Link>
         <DeleteStory storyId={s.id} />
       </div>
     </>

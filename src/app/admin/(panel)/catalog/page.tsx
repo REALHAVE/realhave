@@ -2,7 +2,7 @@ import Link from "next/link";
 import { Fragment, Suspense } from "react";
 import { getCatalogAdmin } from "@/lib/admin-data";
 import { NoPermission, requireAdmin } from "../Guard";
-import { BrandForm, CategoryForm, ToggleActive } from "./CatalogForms";
+import { BrandForm, CategoryForm, MoveCategory, ToggleActive } from "./CatalogForms";
 import styles from "../../admin.module.css";
 
 export const metadata = { title: "카테고리/브랜드 · 관리자" };
@@ -34,23 +34,25 @@ async function Content() {
             <tr><th>대분류 / 소분류</th><th>사이즈</th><th>상품수</th><th>관리</th></tr>
           </thead>
           <tbody>
-            {categories.map((top) => (
+            {categories.map((top, ti) => (
               <Fragment key={top.id}>
                 <tr className={top.is_active ? "" : styles.muteRow}>
                   <td><b>{top.name}</b>{!top.is_active && " (숨김)"}</td>
                   <td>{SIZE_NAME[top.size_type]}</td>
                   <td>{top.count}</td>
                   <td>
+                    <MoveCategory id={top.id} first={ti === 0} last={ti === categories.length - 1} />
                     <CategoryForm category={{ id: top.id, name: top.name, size_type: top.size_type }} />
                     <ToggleActive kind="category" id={top.id} active={top.is_active} />
                   </td>
                 </tr>
-                {top.children.map((c) => (
+                {top.children.map((c, ci) => (
                   <tr key={c.id} className={c.is_active ? "" : styles.muteRow}>
                     <td style={{ paddingLeft: 24 }}>└ {c.name}{!c.is_active && " (숨김)"}</td>
                     <td></td>
                     <td>{c.count}</td>
                     <td>
+                      <MoveCategory id={c.id} first={ci === 0} last={ci === top.children.length - 1} />
                       <CategoryForm category={{ id: c.id, name: c.name, parent_id: top.id }} />
                       <ToggleActive kind="category" id={c.id} active={c.is_active} />
                     </td>
@@ -69,7 +71,8 @@ async function Content() {
           <CategoryForm />
         </div>
         <p className={styles.note}>
-          ※ 상품이 연결돼 있을 수 있어 <b>삭제 대신 숨김</b>으로 처리해요. 숨기면 회원 화면(카테고리·상품등록)에서 안 보여요.
+          ※ <b>▲▼</b>로 순서를 바꾸면 회원 화면(카테고리·상품등록)에도 같은 순서로 보여요. 소분류는 같은 대분류 안에서만 움직여요.
+          <br />※ 상품이 연결돼 있을 수 있어 <b>삭제 대신 숨김</b>으로 처리해요. 숨기면 회원 화면(카테고리·상품등록)에서 안 보여요.
           <br />※ 대분류의 사이즈 종류를 바꾸면 소분류에도 같이 적용돼요. 이미 등록된 상품의 사이즈는 그대로예요.
         </p>
       </section>

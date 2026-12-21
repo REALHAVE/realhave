@@ -380,7 +380,8 @@ export async function getCatalogAdmin() {
     supabase
       .from("categories")
       .select("id, parent_id, name, size_type, sort_order, is_active")
-      .order("sort_order"),
+      .order("sort_order")
+      .order("created_at"),
     supabase
       .from("brands")
       .select("id, name_en, name_ko, origin_country, index_letter, is_popular, popular_order, is_active")

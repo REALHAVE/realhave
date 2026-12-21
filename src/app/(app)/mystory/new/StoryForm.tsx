@@ -6,7 +6,18 @@ import { prepareImage, randomId } from "@/lib/image";
 import { createClient } from "@/lib/supabase/client";
 import sell from "../../sell/sell.module.css";
 
-type Photo = { key: string; preview: string; file: File };
+// file 이 있으면 새로 고른 사진, path 만 있으면 이미 저장된 사진(수정 화면)
+type Photo = { key: string; preview: string; file?: File; path?: string };
+
+// 수정할 때 불러오는 기존 기록 (사진은 잠깐 쓰는 주소)
+export type StoryInitial = {
+  id: string;
+  title: string;
+  purchaseDate: string;
+  placeCode: string | null;
+  photos: { path: string; url: string }[];
+  receipts: { path: string; url: string }[];
+};
 type Place = { code: string; region: "domestic" | "overseas"; name: string };
 
 const MAX_PHOTOS = 10;
@@ -18,15 +29,19 @@ function todayKst() {
 }
 
 // 나의옷장 기록: 상품명 · 구매일자 · 구매처 · 상품 사진 · 구매영수증
-export default function StoryForm({ places }: { places: Place[] }) {
+// initial 이 있으면 "기록 수정", 없으면 "새 기록"
+export default function StoryForm({ places, initial }: { places: Place[]; initial?: StoryInitial }) {
   const router = useRouter();
-  const [title, setTitle] = useState("");
-  const [date, setDate] = useState(todayKst);
-  const [place, setPlace] = useState("");
-  const [photos, setPhotos] = useState<Photo[]>([]);
-  const [receipts, setReceipts] = useState<Photo[]>([]);
+  const isEdit = Boolean(initial);
+  const toPhotos = (l: { path: string; url: string }[] = []) => l.map((x) => ({ key: x.path, path: x.path, preview: x.url }));
+  const [title, setTitle] = useState(initial?.title ?? "");
+  const [date, setDate] = useState(initial?.purchaseDate ?? todayKst());
+  const [place, setPlace] = useState(initial?.placeCode ?? "");
+  const [photos, setPhotos] = useState<Photo[]>(() => toPhotos(initial?.photos));
+  const [receipts, setReceipts] = useState<Photo[]>(() => toPhotos(initial?.receipts));
   const [error, setError] = useState("");
   const [busy, setBusy] = useState("");
+  const submitting = useRef(false); // 두 번 눌러도 한 번만 저장
   const errorRef = useRef<HTMLParagraphElement>(null);
 
   const previews = useRef<string[]>([]);
@@ -47,62 +62,91 @@ export default function StoryForm({ places }: { places: Place[] }) {
   }
 
   async function submit() {
+    if (submitting.current) return;
     if (title.trim().length < 2) return fail("상품명을 2자 이상 입력해주세요.");
     if (!date) return fail("구매일자를 선택해주세요.");
     if (date > todayKst()) return fail("구매일자는 오늘 이후로 할 수 없어요.");
     if (photos.length === 0) return fail("상품 사진을 1장 이상 올려주세요.");
     setError("");
+    submitting.current = true;
+    setBusy("확인 중…");
 
     const supabase = createClient();
     const { data: auth } = await supabase.auth.getUser();
     const uid = auth.user?.id;
     if (!uid) {
-      router.push("/login?next=/mystory/new");
+      submitting.current = false;
+      setBusy("");
+      router.push(isEdit ? `/mystory/${initial!.id}/edit` : "/login?next=/mystory/new");
       return;
     }
 
-    const sid = crypto.randomUUID();
+    const sid = initial?.id ?? crypto.randomUUID();
     const uploaded: string[] = [];
     let created = false;
+    const kindErr = (m: string, fb: string) => (/[가-힣]/.test(m) ? m : fb);
     try {
       setBusy("저장하는 중…");
-      const { error: insErr } = await supabase.from("stories").insert({
-        id: sid,
-        owner_id: uid,
-        title: title.trim(),
-        purchase_date: date,
-        purchase_place_code: place || null,
-      });
-      if (insErr) throw new Error(/[가-힣]/.test(insErr.message) ? insErr.message : "저장하지 못했어요. 잠시 후 다시 시도해 주세요.");
-      created = true;
+      const fields = { title: title.trim(), purchase_date: date, purchase_place_code: place || null };
+      if (isEdit) {
+        const { error: upErr } = await supabase.from("stories").update(fields).eq("id", sid);
+        if (upErr) throw new Error(kindErr(upErr.message, "저장하지 못했어요. 잠시 후 다시 시도해 주세요."));
+      } else {
+        const { error: insErr } = await supabase.from("stories").insert({ id: sid, owner_id: uid, ...fields });
+        if (insErr) throw new Error(kindErr(insErr.message, "저장하지 못했어요. 잠시 후 다시 시도해 주세요."));
+        created = true;
+      }
 
-      const rows: { story_id: string; kind: string; storage_path: string; sort_order: number }[] = [];
+      // 새로 고른 사진만 올리고, 기존 사진은 경로 그대로 (순서 유지)
       const all = [
         ...photos.map((p, i) => ({ p, kind: "photo", i })),
         ...receipts.map((p, i) => ({ p, kind: "receipt", i })),
       ];
+      const total = all.filter((x) => x.p.file).length;
+      const rows: { story_id: string; kind: string; storage_path: string; sort_order: number }[] = [];
       let n = 0;
       for (const { p, kind, i } of all) {
-        setBusy(`사진 올리는 중… (${++n}/${all.length})`);
-        // 영수증은 글씨가 읽히도록 크게
-        const img = await prepareImage(p.file, kind === "receipt" ? { maxSide: 2200, quality: 0.9 } : undefined);
-        const path = `${uid}/${sid}/${kind[0]}${i}-${randomId()}.${img.ext}`;
-        const { error: upErr } = await supabase.storage
-          .from("story-images")
-          .upload(path, img.blob, { contentType: img.type, upsert: false });
-        if (upErr) throw new Error("사진을 올리지 못했어요. 인터넷 연결을 확인하고 다시 시도해 주세요.");
-        uploaded.push(path);
-        rows.push({ story_id: sid, kind, storage_path: path, sort_order: i });
+        let path = p.path;
+        if (p.file) {
+          setBusy(`사진 올리는 중… (${++n}/${total})`);
+          // 영수증은 글씨가 읽히도록 크게
+          const img = await prepareImage(p.file, kind === "receipt" ? { maxSide: 2200, quality: 0.9 } : undefined);
+          path = `${uid}/${sid}/${kind[0]}${i}-${randomId()}.${img.ext}`;
+          const { error: upErr } = await supabase.storage
+            .from("story-images")
+            .upload(path, img.blob, { contentType: img.type, upsert: false });
+          if (upErr) throw new Error("사진을 올리지 못했어요. 인터넷 연결을 확인하고 다시 시도해 주세요.");
+          uploaded.push(path);
+        }
+        rows.push({ story_id: sid, kind, storage_path: path!, sort_order: i });
       }
+
+      setBusy("저장하는 중…");
+      // 수정: 새 목록을 먼저 넣고 → 예전 목록 줄을 지움 (중간에 실패해도 사진 정보가 사라지지 않게)
+      const { data: oldRows } = isEdit
+        ? await supabase.from("story_images").select("id").eq("story_id", sid)
+        : { data: [] as { id: string }[] };
       const { error: imgErr } = await supabase.from("story_images").insert(rows);
       if (imgErr) throw new Error("사진 정보를 저장하지 못했어요. 잠시 후 다시 시도해 주세요.");
+      const oldIds = ((oldRows ?? []) as { id: string }[]).map((r) => r.id);
+      if (oldIds.length) await supabase.from("story_images").delete().in("id", oldIds);
 
-      router.replace(`/mystory/${sid}?created=1`);
+      // 지운 사진 파일 정리
+      if (initial) {
+        const kept = new Set(rows.map((r) => r.storage_path));
+        const removed = [...initial.photos, ...initial.receipts].map((x) => x.path).filter((p) => !kept.has(p));
+        if (removed.length) await supabase.storage.from("story-images").remove(removed);
+      }
+
+      submitting.current = false;
+      setBusy("");
+      router.replace(`/mystory/${sid}?${isEdit ? "updated" : "created"}=1`);
       router.refresh();
     } catch (e) {
-      // 실패하면 만든 기록·사진 정리
+      // 실패하면 이번에 올린 사진(새 기록이면 기록까지) 정리
       if (uploaded.length) await supabase.storage.from("story-images").remove(uploaded);
       if (created) await supabase.from("stories").delete().eq("id", sid);
+      submitting.current = false;
       setBusy("");
       fail(e instanceof Error ? e.message : "저장하지 못했어요.");
     }
@@ -210,7 +254,7 @@ export default function StoryForm({ places }: { places: Place[] }) {
 
       <div className={sell.footer}>
         <button type="button" className={sell.submit} disabled={Boolean(busy)} onClick={submit}>
-          {busy || "나의옷장에 저장"}
+          {busy || (isEdit ? "수정 완료" : "나의옷장에 저장")}
         </button>
       </div>
     </>

@@ -1,7 +1,7 @@
 "use client";
 
 import { useActionState, useState, useTransition } from "react";
-import { saveBrand, saveCategory, toggleCatalogActive, type AdminState } from "../../actions";
+import { moveCategory, saveBrand, saveCategory, toggleCatalogActive, type AdminState } from "../../actions";
 import styles from "../../admin.module.css";
 
 // ---------------- 카테고리 추가/수정 ----------------
@@ -123,6 +123,30 @@ export function ToggleActive({ kind, id, active }: { kind: "brand" | "category";
         {active ? "숨김" : "보이기"}
       </button>
       {error && <span className={styles.inlineErr}> {error}</span>}
+    </>
+  );
+}
+
+// ---------------- 순서 바꾸기 (▲▼) ----------------
+export function MoveCategory({ id, first, last }: { id: string; first: boolean; last: boolean }) {
+  const [pending, start] = useTransition();
+  const [error, setError] = useState("");
+  const move = (dir: "up" | "down") =>
+    start(async () => {
+      const r = await moveCategory(id, dir);
+      setError(r.error ?? "");
+    });
+  return (
+    <>
+      <button type="button" className={`${styles.btn} ${styles.small} ${styles.ghost}`}
+        disabled={pending || first} onClick={() => move("up")} aria-label="위로" title="위로">
+        ▲
+      </button>{" "}
+      <button type="button" className={`${styles.btn} ${styles.small} ${styles.ghost}`}
+        disabled={pending || last} onClick={() => move("down")} aria-label="아래로" title="아래로">
+        ▼
+      </button>{" "}
+      {error && <span className={styles.inlineErr}>{error}</span>}
     </>
   );
 }

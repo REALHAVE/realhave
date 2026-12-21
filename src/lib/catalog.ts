@@ -93,7 +93,8 @@ export async function getCategoryTree() {
     .from("categories")
     .select("id, parent_id, name, sort_order")
     .eq("is_active", true)
-    .order("sort_order");
+    .order("sort_order")
+    .order("created_at"); // 순서가 같으면 먼저 만든 것부터 (관리자 화면과 같게)
   const all = (data ?? []) as Category[];
   return all
     .filter((c) => !c.parent_id)
@@ -209,7 +210,8 @@ export async function getSellOptions() {
       .from("categories")
       .select("id, parent_id, name, size_type, sort_order")
       .eq("is_active", true)
-      .order("sort_order"),
+      .order("sort_order")
+      .order("created_at"),
     supabase
       .from("purchase_places")
       .select("code, region, name")
