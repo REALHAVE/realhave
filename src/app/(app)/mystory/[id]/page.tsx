@@ -9,7 +9,7 @@ import support from "../../support/support.module.css";
 import styles from "../mystory.module.css";
 import DeleteStory from "./DeleteStory";
 
-export const metadata = { title: "내스토리 · Real HAVE" };
+export const metadata = { title: "마이스토리 · Real HAVE" };
 
 async function Content({ params, searchParams }: PageProps<"/mystory/[id]">) {
   const [{ id }, sp, user] = await Promise.all([params, searchParams, getSessionUser()]);
@@ -22,7 +22,7 @@ async function Content({ params, searchParams }: PageProps<"/mystory/[id]">) {
 
   return (
     <>
-      {sp.created === "1" && <p className={styles.flash}>내스토리에 저장했어요. 이 기록은 나만 볼 수 있어요.</p>}
+      {sp.created === "1" && <p className={styles.flash}>마이스토리에 저장했어요. 이 기록은 나만 볼 수 있어요.</p>}
 
       <div className={styles.gallery}>
         {s.photos.map((p) => (
@@ -87,7 +87,7 @@ async function Content({ params, searchParams }: PageProps<"/mystory/[id]">) {
 export default function StoryPage(props: PageProps<"/mystory/[id]">) {
   return (
     <>
-      <SubTopBar title="내스토리" fallback="/mystory" />
+      <SubTopBar title="마이스토리" fallback="/mystory" />
       <Suspense fallback={<p className={support.empty}>불러오는 중…</p>}>
         <Content {...props} />
       </Suspense>

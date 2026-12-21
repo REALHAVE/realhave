@@ -2,7 +2,7 @@ import "server-only";
 import { isUuid } from "@/lib/catalog";
 import { createClient } from "@/lib/supabase/server";
 
-// 내스토리: 본인만 볼 수 있는 구매 기록 (사진은 비공개 저장소 → 잠깐 쓰는 주소로 보여 줌)
+// 마이스토리: 본인만 볼 수 있는 구매 기록 (사진은 비공개 저장소 → 잠깐 쓰는 주소로 보여 줌)
 export type StoryStatus = "none" | "pending" | "on_sale" | "sold" | "rejected" | "deleted";
 
 export type StoryCard = {
@@ -118,7 +118,7 @@ export const STORY_STATUS_LABEL: Record<StoryStatus, string> = {
   deleted: "보관중",
 };
 
-// 구매처 목록 (내스토리 등록 화면용)
+// 구매처 목록 (마이스토리 등록 화면용)
 export async function getPlaces() {
   const supabase = await createClient();
   const { data } = await supabase
@@ -127,4 +127,13 @@ export async function getPlaces() {
     .eq("is_active", true)
     .order("sort_order");
   return (data ?? []) as { code: string; region: "domestic" | "overseas"; name: string }[];
+}
+
+// 회원 1명당 마이스토리 최대 개수 (DB 규칙과 같게)
+export const STORY_LIMIT = 30;
+
+export async function countMyStories() {
+  const supabase = await createClient();
+  const { count } = await supabase.from("stories").select("id", { count: "exact", head: true });
+  return count ?? 0;
 }

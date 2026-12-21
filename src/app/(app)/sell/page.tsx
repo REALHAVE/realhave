@@ -26,7 +26,7 @@ async function SellContent({ searchParams }: { searchParams: PageProps<"/sell">[
     );
   }
 
-  // 내스토리에서 [판매하기]로 왔으면 그 기록(사진·영수증·상품명·구매처)을 불러옴
+  // 마이스토리에서 [판매하기]로 왔으면 그 기록(사진·영수증·상품명·구매처)을 불러옴
   const storyId = typeof sp.story === "string" ? sp.story : "";
   const [options, story] = await Promise.all([getSellOptions(), storyId ? getMyStory(storyId) : null]);
   const linked = story && (story.status === "pending" || story.status === "on_sale" || story.status === "sold");

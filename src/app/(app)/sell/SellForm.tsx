@@ -13,7 +13,7 @@ import styles from "./sell.module.css";
 // file 이 있으면 새로 고른 사진, path 만 있으면 이미 올라가 있는 사진(수정 화면)
 type Photo = { key: string; preview: string; file?: File; path?: string; fromStory?: boolean };
 
-// 내스토리에서 불러올 기록 (사진·영수증은 잠깐 쓰는 주소)
+// 마이스토리에서 불러올 기록 (사진·영수증은 잠깐 쓰는 주소)
 export type FromStory = {
   id: string;
   title: string;
@@ -73,7 +73,7 @@ export default function SellForm({
   const previews = useRef<string[]>([]);
   useEffect(() => () => previews.current.forEach((u) => URL.revokeObjectURL(u)), []);
 
-  // 내스토리 사진·영수증을 내려받아 "새로 고른 사진"처럼 넣어 둠 (등록할 때 판매용 저장소로 올라감)
+  // 마이스토리 사진·영수증을 내려받아 "새로 고른 사진"처럼 넣어 둠 (등록할 때 판매용 저장소로 올라감)
   const [storyLoading, setStoryLoading] = useState(Boolean(fromStory));
   useEffect(() => {
     if (!fromStory) return;
@@ -123,7 +123,7 @@ export default function SellForm({
   }
 
   function validate(): string | null {
-    if (storyLoading) return "내스토리 사진을 불러오는 중이에요. 잠시만 기다려 주세요.";
+    if (storyLoading) return "마이스토리 사진을 불러오는 중이에요. 잠시만 기다려 주세요.";
     if (photos.length === 0) return "상품 사진을 1장 이상 올려주세요.";
     if (fromStory && !photos.some((p) => !p.fromStory))
       return "판매하는 지금의 상태 사진을 1장 이상 추가해 주세요. (구매 당시 사진만으로는 등록할 수 없어요)";
@@ -221,7 +221,7 @@ export default function SellForm({
         );
       }
 
-      // 내스토리에서 왔으면 그 기록에 판매 상품을 연결 (판매중·판매완료 표시)
+      // 마이스토리에서 왔으면 그 기록에 판매 상품을 연결 (판매중·판매완료 표시)
       if (fromStory && !isEdit) {
         await supabase.from("stories").update({ product_id: pid }).eq("id", fromStory.id);
       }
@@ -320,10 +320,10 @@ export default function SellForm({
           {fromStory && (
             <p className={styles.storyNotice}>
               {storyLoading ? (
-                "내스토리 사진·영수증을 불러오는 중…"
+                "마이스토리 사진·영수증을 불러오는 중…"
               ) : (
                 <>
-                  📸 내스토리의 <b>구매 당시 사진</b>을 불러왔어요. 판매하는 <b>지금의 상태 사진</b>(사용감·모서리·안쪽
+                  📸 마이스토리의 <b>구매 당시 사진</b>을 불러왔어요. 판매하는 <b>지금의 상태 사진</b>(사용감·모서리·안쪽
                   등)을 <b>1장 이상 꼭 추가</b>해 주세요. 새로 추가한 사진이 앞쪽(대표 사진)에 놓여요.
                 </>
               )}
@@ -345,7 +345,7 @@ export default function SellForm({
                 <input type="file" accept="image/*" multiple hidden
                   onChange={(e) => {
                     const added = addFiles(e.target.files, MAX_PHOTOS, photos.length);
-                    // 내스토리에서 왔으면 지금 상태 사진을 구매 당시 사진보다 앞에 (대표 사진)
+                    // 마이스토리에서 왔으면 지금 상태 사진을 구매 당시 사진보다 앞에 (대표 사진)
                     setPhotos((l) =>
                       fromStory
                         ? [...l.filter((x) => !x.fromStory), ...added, ...l.filter((x) => x.fromStory)]
