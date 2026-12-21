@@ -3,14 +3,15 @@ import { Suspense } from "react";
 import SubTopBar from "@/components/SubTopBar";
 import { getSessionUser } from "@/lib/auth/session";
 import { getSellOptions } from "@/lib/catalog";
+import { getMyStory } from "@/lib/stories";
 import SellForm from "./SellForm";
 import styles from "./sell.module.css";
 
 export const metadata = { title: "상품등록 · Real HAVE" };
 
 // 로그인한 회원만 (proxy.ts가 먼저 막음)
-async function SellContent() {
-  const user = await getSessionUser();
+async function SellContent({ searchParams }: { searchParams: PageProps<"/sell">["searchParams"] }) {
+  const [user, sp] = await Promise.all([getSessionUser(), searchParams]);
   if (!user) redirect("/login?next=/sell");
   // 소셜 가입 후 휴대폰번호·약관 동의를 안 했으면 먼저 입력
   if (user.needsOnboarding) redirect("/signup/complete?next=/sell");
@@ -25,16 +26,29 @@ async function SellContent() {
     );
   }
 
-  const options = await getSellOptions();
-  return <SellForm options={options} />;
+  // 내스토리에서 [판매하기]로 왔으면 그 기록(사진·영수증·상품명·구매처)을 불러옴
+  const storyId = typeof sp.story === "string" ? sp.story : "";
+  const [options, story] = await Promise.all([getSellOptions(), storyId ? getMyStory(storyId) : null]);
+  const linked = story && (story.status === "pending" || story.status === "on_sale" || story.status === "sold");
+  const fromStory =
+    story && !linked
+      ? {
+          id: story.id,
+          title: story.title,
+          placeCode: story.placeCode,
+          photos: story.photos.map((x) => x.url).filter(Boolean),
+          receipts: story.receipts.map((x) => x.url).filter(Boolean),
+        }
+      : undefined;
+  return <SellForm options={options} fromStory={fromStory} />;
 }
 
-export default function SellPage() {
+export default function SellPage(props: PageProps<"/sell">) {
   return (
     <>
       <SubTopBar title="상품등록" fallback="/" />
       <Suspense fallback={<p className={styles.blocked}>불러오는 중…</p>}>
-        <SellContent />
+        <SellContent searchParams={props.searchParams} />
       </Suspense>
     </>
   );

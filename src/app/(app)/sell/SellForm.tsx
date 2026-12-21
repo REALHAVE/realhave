@@ -11,7 +11,16 @@ import BrandPicker from "./BrandPicker";
 import styles from "./sell.module.css";
 
 // file 이 있으면 새로 고른 사진, path 만 있으면 이미 올라가 있는 사진(수정 화면)
-type Photo = { key: string; preview: string; file?: File; path?: string };
+type Photo = { key: string; preview: string; file?: File; path?: string; fromStory?: boolean };
+
+// 내스토리에서 불러올 기록 (사진·영수증은 잠깐 쓰는 주소)
+export type FromStory = {
+  id: string;
+  title: string;
+  placeCode: string | null;
+  photos: string[];
+  receipts: string[];
+};
 type CertKind = (typeof CERT_KINDS)[number]["code"];
 type CertPhoto = Photo & { kind: CertKind };
 
@@ -22,9 +31,11 @@ const MAX_CERTS = 3;
 export default function SellForm({
   options,
   initial,
+  fromStory,
 }: {
   options: SellOptions;
   initial?: EditInitial;
+  fromStory?: FromStory;
 }) {
   const router = useRouter();
   const isEdit = Boolean(initial);
@@ -41,12 +52,12 @@ export default function SellForm({
         kind: c.kind as CertKind,
       })) ?? [],
   );
-  const [title, setTitle] = useState(initial?.title ?? "");
+  const [title, setTitle] = useState(initial?.title ?? fromStory?.title ?? "");
   const [brand, setBrand] = useState<Brand | null>(initial?.brand ?? null);
   const [pickingBrand, setPickingBrand] = useState(false);
   const [topId, setTopId] = useState(initial?.topCategoryId ?? "");
   const [subId, setSubId] = useState(initial?.categoryId ?? "");
-  const [place, setPlace] = useState(initial?.placeCode ?? "");
+  const [place, setPlace] = useState(initial?.placeCode ?? fromStory?.placeCode ?? "");
   const [size, setSize] = useState(initial?.size ?? "");
   const [trades, setTrades] = useState<string[]>(initial?.trades ?? []);
   const [grade, setGrade] = useState(initial?.grade ?? "");
@@ -61,6 +72,39 @@ export default function SellForm({
   // 미리보기 주소 정리 (화면을 떠날 때)
   const previews = useRef<string[]>([]);
   useEffect(() => () => previews.current.forEach((u) => URL.revokeObjectURL(u)), []);
+
+  // 내스토리 사진·영수증을 내려받아 "새로 고른 사진"처럼 넣어 둠 (등록할 때 판매용 저장소로 올라감)
+  const [storyLoading, setStoryLoading] = useState(Boolean(fromStory));
+  useEffect(() => {
+    if (!fromStory) return;
+    let alive = true;
+    async function toPhoto(url: string, i: number, prefix: string): Promise<Photo | null> {
+      try {
+        const res = await fetch(url);
+        if (!res.ok) return null;
+        const blob = await res.blob();
+        const file = new File([blob], `${prefix}${i}.jpg`, { type: blob.type || "image/jpeg" });
+        const preview = URL.createObjectURL(file);
+        previews.current.push(preview);
+        return { key: randomId(), file, preview, fromStory: true };
+      } catch {
+        return null;
+      }
+    }
+    (async () => {
+      const [ph, rc] = await Promise.all([
+        Promise.all(fromStory.photos.slice(0, MAX_PHOTOS - 1).map((u, i) => toPhoto(u, i, "story"))),
+        Promise.all(fromStory.receipts.slice(0, MAX_CERTS).map((u, i) => toPhoto(u, i, "receipt"))),
+      ]);
+      if (!alive) return;
+      setPhotos((l) => [...l, ...(ph.filter(Boolean) as Photo[])]);
+      setCerts((l) => [...l, ...(rc.filter(Boolean) as Photo[]).map((p) => ({ ...p, kind: "receipt" as const }))]);
+      setStoryLoading(false);
+    })();
+    return () => {
+      alive = false;
+    };
+  }, [fromStory]);
 
   const top = options.categories.find((c) => c.id === topId);
   const sizes = useMemo(() => (top ? sizeOptions(top.sizeType) : []), [top]);
@@ -79,7 +123,10 @@ export default function SellForm({
   }
 
   function validate(): string | null {
+    if (storyLoading) return "내스토리 사진을 불러오는 중이에요. 잠시만 기다려 주세요.";
     if (photos.length === 0) return "상품 사진을 1장 이상 올려주세요.";
+    if (fromStory && !photos.some((p) => !p.fromStory))
+      return "판매하는 지금의 상태 사진을 1장 이상 추가해 주세요. (구매 당시 사진만으로는 등록할 수 없어요)";
     if (certs.length === 0) return "정품인증 사진(한글택·인보이스·영수증)을 1장 이상 올려주세요.";
     if (title.trim().length < 2) return "제목을 2자 이상 입력해주세요.";
     if (!brand) return "브랜드를 선택해주세요.";
@@ -174,6 +221,11 @@ export default function SellForm({
         );
       }
 
+      // 내스토리에서 왔으면 그 기록에 판매 상품을 연결 (판매중·판매완료 표시)
+      if (fromStory && !isEdit) {
+        await supabase.from("stories").update({ product_id: pid }).eq("id", fromStory.id);
+      }
+
       router.replace(isEdit ? "/sales?updated=1" : "/sales?created=1");
       router.refresh();
     } catch (e) {
@@ -265,12 +317,25 @@ export default function SellForm({
           <h2 className={styles.label}>
             상품 사진 <span className={styles.req}>필수</span>
           </h2>
+          {fromStory && (
+            <p className={styles.storyNotice}>
+              {storyLoading ? (
+                "내스토리 사진·영수증을 불러오는 중…"
+              ) : (
+                <>
+                  📸 내스토리의 <b>구매 당시 사진</b>을 불러왔어요. 판매하는 <b>지금의 상태 사진</b>(사용감·모서리·안쪽
+                  등)을 <b>1장 이상 꼭 추가</b>해 주세요. 새로 추가한 사진이 앞쪽(대표 사진)에 놓여요.
+                </>
+              )}
+            </p>
+          )}
           <div className={styles.photoRow}>
             {photos.map((p, i) => (
               <div key={p.key} className={styles.slot}>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={p.preview} alt="" />
                 {i === 0 && <span className={styles.main}>대표</span>}
+                {p.fromStory && <span className={styles.storyTag}>구매 당시</span>}
                 <button type="button" className={styles.remove} aria-label="삭제"
                   onClick={() => setPhotos((l) => l.filter((x) => x.key !== p.key))}>×</button>
               </div>
@@ -280,10 +345,15 @@ export default function SellForm({
                 <input type="file" accept="image/*" multiple hidden
                   onChange={(e) => {
                     const added = addFiles(e.target.files, MAX_PHOTOS, photos.length);
-                    setPhotos((l) => [...l, ...added]);
+                    // 내스토리에서 왔으면 지금 상태 사진을 구매 당시 사진보다 앞에 (대표 사진)
+                    setPhotos((l) =>
+                      fromStory
+                        ? [...l.filter((x) => !x.fromStory), ...added, ...l.filter((x) => x.fromStory)]
+                        : [...l, ...added],
+                    );
                     e.target.value = "";
                   }} />
-                +<span>{photos.length}/{MAX_PHOTOS}</span>
+                +<span>{fromStory ? "지금 상태" : `${photos.length}/${MAX_PHOTOS}`}</span>
               </label>
             )}
           </div>

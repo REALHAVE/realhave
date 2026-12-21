@@ -1,0 +1,225 @@
+/* 내스토리 */
+.intro {
+  padding: 4px 20px 14px;
+  font-size: 12.5px;
+  color: var(--ink-soft);
+  line-height: 1.7;
+}
+
+.addBtn {
+  display: block;
+  margin: 0 20px 16px;
+  text-align: center;
+  background: var(--wine);
+  color: var(--paper);
+  border-radius: 8px;
+  padding: 13px;
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px 10px;
+  padding: 0 20px 40px;
+}
+
+.card {
+  display: block;
+  min-width: 0;
+}
+
+.thumb {
+  position: relative;
+  aspect-ratio: 1;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #f1ece7;
+}
+
+.thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.badge {
+  position: absolute;
+  left: 8px;
+  top: 8px;
+  font-size: 10.5px;
+  font-weight: 800;
+  padding: 3px 8px;
+  border-radius: 10px;
+  background: rgba(255, 253, 249, 0.92);
+  color: var(--ink-soft);
+}
+
+.badgeOn {
+  background: var(--wine);
+  color: var(--paper);
+}
+
+.cardTitle {
+  margin-top: 7px;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.4;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cardMeta {
+  margin-top: 2px;
+  font-size: 11.5px;
+  color: var(--ink-soft);
+}
+
+/* 상세 */
+.gallery {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding: 4px 20px 6px;
+  scroll-snap-type: x mandatory;
+}
+
+.gallery a {
+  flex: 0 0 78%;
+  aspect-ratio: 1;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #f1ece7;
+  scroll-snap-align: start;
+}
+
+.gallery img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.receipts a {
+  flex-basis: 40%;
+  aspect-ratio: 3 / 4;
+}
+
+.section {
+  padding: 16px 20px 0;
+}
+
+.sectionTitle {
+  font-size: 13px;
+  font-weight: 800;
+  margin-bottom: 8px;
+}
+
+.info {
+  border-top: 1px solid var(--line);
+  margin: 0 20px;
+}
+
+.info div {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 13.5px;
+}
+
+.info dt {
+  color: var(--ink-soft);
+}
+
+.info dd {
+  font-weight: 700;
+  text-align: right;
+}
+
+.flash {
+  margin: 4px 20px 10px;
+  padding: 12px;
+  border-radius: 8px;
+  background: #f4f0f8;
+  border: 1px solid #e3d6e6;
+  color: var(--wine);
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1.6;
+}
+
+.actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 20px 20px 40px;
+}
+
+.sellBtn {
+  display: block;
+  text-align: center;
+  background: var(--wine);
+  color: var(--paper);
+  border-radius: 8px;
+  padding: 13px;
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.lineBtn {
+  display: block;
+  width: 100%;
+  text-align: center;
+  background: var(--paper);
+  color: var(--ink-soft);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 12px;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.confirm {
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 1px solid #e3d6e6;
+  background: #f8f3f6;
+  font-size: 12.5px;
+  line-height: 1.6;
+}
+
+.confirmBtns {
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+  margin-top: 8px;
+}
+
+.confirmBtns button {
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 700;
+  padding: 7px 14px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.confirmBtns button[data-danger] {
+  background: var(--warn);
+  border-color: var(--warn);
+  color: var(--paper);
+}
+
+.err {
+  color: var(--warn);
+  font-weight: 700;
+  font-size: 12.5px;
+}

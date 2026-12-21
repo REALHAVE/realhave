@@ -51,6 +51,8 @@ export default function WithdrawConfirm({ userId }: { userId: string }) {
       await removeAll(supabase, "cert-docs", await listAll(supabase, "cert-docs", userId));
       // 프로필 사진
       await removeAll(supabase, "avatars", await listAll(supabase, "avatars", userId, 0));
+      // 내스토리 사진·영수증 (회원ID/스토리ID/파일)
+      await removeAll(supabase, "story-images", await listAll(supabase, "story-images", userId, 1));
       // 채팅 사진 (신고된 대화는 증거로 남기므로 DB 규칙이 지우지 못하게 막음)
       const { data: rooms } = await supabase.rpc("my_chat_rooms");
       for (const r of (rooms ?? []) as { room_id: string }[]) {

@@ -470,3 +470,27 @@
   font-weight: 900;
   font-size: 15px;
 }
+
+/* 내스토리에서 판매하기 */
+.storyNotice {
+  margin: 0 0 10px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: #fbf3f7;
+  border: 1px solid #e9cfdd;
+  color: var(--wine);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.storyTag {
+  position: absolute;
+  left: 4px;
+  bottom: 4px;
+  font-size: 9.5px;
+  font-weight: 800;
+  padding: 2px 5px;
+  border-radius: 6px;
+  background: rgba(0, 0, 0, 0.55);
+  color: #fff;
+}
