@@ -6,3 +6,12 @@ export function productImageUrl(path: string) {
     .map(encodeURIComponent)
     .join("/")}`;
 }
+
+// 프로필 사진 주소 (avatars 버킷은 공개)
+export function avatarUrl(path: string) {
+  const base = process.env.NEXT_PUBLIC_SUPABASE_URL ?? "";
+  return `${base}/storage/v1/object/public/avatars/${path
+    .split("/")
+    .map(encodeURIComponent)
+    .join("/")}`;
+}

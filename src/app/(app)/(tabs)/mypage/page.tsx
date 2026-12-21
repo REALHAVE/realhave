@@ -1,3 +1,4 @@
+import { avatarUrl } from "@/lib/catalog-url";
 import Link from "next/link";
 import { Suspense } from "react";
 import { logout } from "@/app/(app)/(auth)/actions";
@@ -94,13 +95,25 @@ async function MyPageContent() {
         </Link>
       )}
       <div className={styles.header}>
-        <div className={styles.avatar} />
-        <div>
+        <div className={styles.avatar}>
+          {user.avatarPath ? (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img src={avatarUrl(user.avatarPath)} alt="" />
+          ) : (
+            <span aria-hidden>{user.nickname.slice(0, 1)}</span>
+          )}
+        </div>
+        <div style={{ flex: 1, minWidth: 0 }}>
           <p className={styles.name}>{user.nickname}</p>
           <p className={styles.grade}>
             {user.status === "suspended" ? "이용이 제한된 계정입니다" : "인증회원"}
           </p>
         </div>
+        {!user.needsOnboarding && (
+          <Link href="/mypage/profile" className={styles.editProfile}>
+            프로필 수정
+          </Link>
+        )}
       </div>
 
       <div className={styles.stats}>

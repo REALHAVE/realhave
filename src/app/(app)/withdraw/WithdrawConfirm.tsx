@@ -49,6 +49,8 @@ export default function WithdrawConfirm({ userId }: { userId: string }) {
       //  - 정품인증 서류: 보관 대상이 아니므로 바로 삭제
       setBusy("사진 정리 중…");
       await removeAll(supabase, "cert-docs", await listAll(supabase, "cert-docs", userId));
+      // 프로필 사진
+      await removeAll(supabase, "avatars", await listAll(supabase, "avatars", userId, 0));
       // 채팅 사진 (신고된 대화는 증거로 남기므로 DB 규칙이 지우지 못하게 막음)
       const { data: rooms } = await supabase.rpc("my_chat_rooms");
       for (const r of (rooms ?? []) as { room_id: string }[]) {
