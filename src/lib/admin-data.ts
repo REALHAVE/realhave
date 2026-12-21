@@ -62,7 +62,7 @@ const KIND_NAME: Record<string, string> = { tag: "한글택", invoice: "인보�
 
 // 심사 화면: 상품 정보 + 인증서류 원본(10분짜리 임시 링크) + 판매자 + 심사 이력
 export async function getReviewDetail(id: string) {
-  const product = await getProductDetail(id);
+  const product = await getProductDetail(id, { admin: true });
   if (!product) return null;
 
   const supabase = await createClient();

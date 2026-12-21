@@ -155,11 +155,12 @@ export async function listProducts(filter: ListFilter = {}) {
 }
 
 // 상품 상세
-export async function getProductDetail(id: string) {
+// admin: 관리자 심사 화면용 — 차단 관계와 상관없이 전체 상품에서 찾음
+export async function getProductDetail(id: string, { admin = false }: { admin?: boolean } = {}) {
   const supabase = await createClient();
 
   const [card, extra, images, colors, trades] = await Promise.all([
-    supabase.from("member_product_cards").select(CARD_COLUMNS).eq("id", id).maybeSingle(),
+    supabase.from(admin ? "product_cards" : "member_product_cards").select(CARD_COLUMNS).eq("id", id).maybeSingle(),
     supabase.from("products").select("description").eq("id", id).maybeSingle(),
     supabase
       .from("product_images")

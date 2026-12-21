@@ -66,6 +66,9 @@ export default function SellForm({
 
   const [error, setError] = useState("");
   const [busy, setBusy] = useState("");
+  // 두 번 눌러도 한 번만 등록되도록: 진행 중 표시 + 이 화면의 상품 ID 고정
+  const submitting = useRef(false);
+  const productId = useRef(initial?.id ?? crypto.randomUUID());
   const errorRef = useRef<HTMLParagraphElement>(null);
 
   // 미리보기 주소 정리 (화면을 떠날 때)
@@ -141,6 +144,7 @@ export default function SellForm({
   }
 
   async function submit() {
+    if (submitting.current) return;
     const problem = validate();
     if (problem) {
       setError(problem);
@@ -148,16 +152,20 @@ export default function SellForm({
       return;
     }
     setError("");
+    submitting.current = true;
+    setBusy("확인 중…");
 
     const supabase = createClient();
     const { data: auth } = await supabase.auth.getUser();
     const uid = auth.user?.id;
     if (!uid) {
+      submitting.current = false;
+      setBusy("");
       router.push("/login?next=/sell");
       return;
     }
 
-    const pid = initial?.id ?? crypto.randomUUID();
+    const pid = productId.current;
     const uploaded: { bucket: string; path: string }[] = [];
 
     async function upload(bucket: string, file: File, name: string, big: boolean) {
@@ -210,6 +218,12 @@ export default function SellForm({
         p_colors: colors,
         p_trades: trades,
       });
+      // 같은 상품 ID로 이미 등록됨(앞선 요청이 먼저 끝난 경우) → 성공으로 처리
+      if (rpcErr && !isEdit && rpcErr.code === "23505") {
+        router.replace("/sales?created=1");
+        router.refresh();
+        return;
+      }
       if (rpcErr) {
         console.error("[save_product]", rpcErr);
         // DB가 보낸 한글 안내는 그대로, 그 외는 일반 안내
@@ -225,6 +239,10 @@ export default function SellForm({
         await supabase.from("stories").update({ product_id: pid }).eq("id", fromStory.id);
       }
 
+      // 화면 상태가 기억되었다가 다시 열려도 새 상품으로 등록되게 초기화
+      submitting.current = false;
+      if (!isEdit) productId.current = crypto.randomUUID();
+      setBusy("");
       router.replace(isEdit ? "/sales?updated=1" : "/sales?created=1");
       router.refresh();
     } catch (e) {
@@ -233,6 +251,7 @@ export default function SellForm({
         const paths = uploaded.filter((u) => u.bucket === b).map((u) => u.path);
         if (paths.length) await supabase.storage.from(b).remove(paths);
       }
+      submitting.current = false;
       setBusy("");
       setError(e instanceof Error ? e.message : "등록하지 못했어요.");
       requestAnimationFrame(() => errorRef.current?.scrollIntoView({ behavior: "smooth", block: "center" }));
