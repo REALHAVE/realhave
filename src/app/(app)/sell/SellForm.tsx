@@ -18,8 +18,7 @@ export type FromStory = {
   id: string;
   title: string;
   placeCode: string | null;
-  photos: string[];
-  receipts: string[];
+  receipts: string[]; // 구매영수증만 정품인증 사진으로 불러옴 (상품 사진은 판매 시점에 새로)
 };
 type CertKind = (typeof CERT_KINDS)[number]["code"];
 type CertPhoto = Photo & { kind: CertKind };
@@ -92,13 +91,9 @@ export default function SellForm({
       }
     }
     (async () => {
-      const [ph, rc] = await Promise.all([
-        Promise.all(fromStory.photos.slice(0, MAX_PHOTOS - 1).map((u, i) => toPhoto(u, i, "story"))),
-        Promise.all(fromStory.receipts.slice(0, MAX_CERTS).map((u, i) => toPhoto(u, i, "receipt"))),
-      ]);
+      const rc = await Promise.all(fromStory.receipts.slice(0, MAX_CERTS).map((u, i) => toPhoto(u, i, "receipt")));
       if (!alive) return;
-      // 이 스토리 사진으로 교체 (다시 불러와도 겹치지 않게). 직접 추가한 지금 상태 사진은 유지
-      setPhotos((l) => [...l.filter((x) => !x.fromStory), ...(ph.filter(Boolean) as Photo[])]);
+      // 이 스토리 영수증으로 교체 (다시 불러와도 겹치지 않게)
       setCerts((l) => [
         ...l.filter((x) => !x.fromStory),
         ...(rc.filter(Boolean) as Photo[]).map((p) => ({ ...p, kind: "receipt" as const })),
@@ -128,10 +123,9 @@ export default function SellForm({
   }
 
   function validate(): string | null {
-    if (storyLoading) return "마이스토리 사진을 불러오는 중이에요. 잠시만 기다려 주세요.";
-    if (photos.length === 0) return "상품 사진을 1장 이상 올려주세요.";
-    if (fromStory && !photos.some((p) => !p.fromStory))
-      return "판매하는 지금의 상태 사진을 1장 이상 추가해 주세요. (구매 당시 사진만으로는 등록할 수 없어요)";
+    if (storyLoading) return "마이스토리 구매영수증을 불러오는 중이에요. 잠시만 기다려 주세요.";
+    if (photos.length === 0)
+      return fromStory ? "판매하는 지금의 상태 사진을 1장 이상 올려주세요." : "상품 사진을 1장 이상 올려주세요.";
     if (certs.length === 0) return "정품인증 사진(한글택·인보이스·영수증)을 1장 이상 올려주세요.";
     if (title.trim().length < 2) return "제목을 2자 이상 입력해주세요.";
     if (!brand) return "브랜드를 선택해주세요.";
@@ -276,6 +270,15 @@ export default function SellForm({
             제품 안쪽의 <b>한글표기 택</b>, 또는 한글 <b>인보이스·구매영수증</b> 사진 (최대 {MAX_CERTS}장).
             관리자 심사에만 쓰이고 다른 회원에게는 공개되지 않아요.
           </p>
+          {fromStory && (
+            <p className={styles.storyNotice}>
+              {storyLoading
+                ? "마이스토리 구매영수증을 불러오는 중…"
+                : fromStory.receipts.length > 0
+                  ? "🧾 마이스토리에 보관한 구매영수증을 불러왔어요."
+                  : "마이스토리에 보관한 구매영수증이 없어요. 정품인증 사진을 직접 올려 주세요."}
+            </p>
+          )}
           <div className={styles.photoRow}>
             {certs.map((c) => (
               <div key={c.key} className={`${styles.slot} ${styles.certSlot}`}>
@@ -324,14 +327,7 @@ export default function SellForm({
           </h2>
           {fromStory && (
             <p className={styles.storyNotice}>
-              {storyLoading ? (
-                "마이스토리 사진·영수증을 불러오는 중…"
-              ) : (
-                <>
-                  📸 마이스토리의 <b>구매 당시 사진</b>을 불러왔어요. 판매하는 <b>지금의 상태 사진</b>(사용감·모서리·안쪽
-                  등)을 <b>1장 이상 꼭 추가</b>해 주세요. 새로 추가한 사진이 앞쪽(대표 사진)에 놓여요.
-                </>
-              )}
+              📸 판매하는 <b>지금의 상태 사진</b>(전체·사용감·모서리·안쪽 등)을 새로 찍어 올려 주세요.
             </p>
           )}
           <div className={styles.photoRow}>
@@ -340,7 +336,6 @@ export default function SellForm({
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={p.preview} alt="" />
                 {i === 0 && <span className={styles.main}>대표</span>}
-                {p.fromStory && <span className={styles.storyTag}>구매 당시</span>}
                 <button type="button" className={styles.remove} aria-label="삭제"
                   onClick={() => setPhotos((l) => l.filter((x) => x.key !== p.key))}>×</button>
               </div>
@@ -350,15 +345,10 @@ export default function SellForm({
                 <input type="file" accept="image/*" multiple hidden
                   onChange={(e) => {
                     const added = addFiles(e.target.files, MAX_PHOTOS, photos.length);
-                    // 마이스토리에서 왔으면 지금 상태 사진을 구매 당시 사진보다 앞에 (대표 사진)
-                    setPhotos((l) =>
-                      fromStory
-                        ? [...l.filter((x) => !x.fromStory), ...added, ...l.filter((x) => x.fromStory)]
-                        : [...l, ...added],
-                    );
+                    setPhotos((l) => [...l, ...added]);
                     e.target.value = "";
                   }} />
-                +<span>{fromStory ? "지금 상태" : `${photos.length}/${MAX_PHOTOS}`}</span>
+                +<span>{photos.length}/{MAX_PHOTOS}</span>
               </label>
             )}
           </div>
