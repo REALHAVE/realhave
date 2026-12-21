@@ -97,14 +97,19 @@ export default function SellForm({
         Promise.all(fromStory.receipts.slice(0, MAX_CERTS).map((u, i) => toPhoto(u, i, "receipt"))),
       ]);
       if (!alive) return;
-      setPhotos((l) => [...l, ...(ph.filter(Boolean) as Photo[])]);
-      setCerts((l) => [...l, ...(rc.filter(Boolean) as Photo[]).map((p) => ({ ...p, kind: "receipt" as const }))]);
+      // 이 스토리 사진으로 교체 (다시 불러와도 겹치지 않게). 직접 추가한 지금 상태 사진은 유지
+      setPhotos((l) => [...l.filter((x) => !x.fromStory), ...(ph.filter(Boolean) as Photo[])]);
+      setCerts((l) => [
+        ...l.filter((x) => !x.fromStory),
+        ...(rc.filter(Boolean) as Photo[]).map((p) => ({ ...p, kind: "receipt" as const })),
+      ]);
       setStoryLoading(false);
     })();
     return () => {
       alive = false;
     };
-  }, [fromStory]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- 같은 스토리면 한 번만 불러옴
+  }, [fromStory?.id]);
 
   const top = options.categories.find((c) => c.id === topId);
   const sizes = useMemo(() => (top ? sizeOptions(top.sizeType) : []), [top]);

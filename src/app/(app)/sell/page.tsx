@@ -40,7 +40,8 @@ async function SellContent({ searchParams }: { searchParams: PageProps<"/sell">[
           receipts: story.receipts.map((x) => x.url).filter(Boolean),
         }
       : undefined;
-  return <SellForm options={options} fromStory={fromStory} />;
+  // key: 다른 스토리(또는 일반 등록)로 들어오면 입력 화면을 새로 시작 — 이전에 불러온 사진이 남지 않게
+  return <SellForm key={fromStory?.id ?? "new"} options={options} fromStory={fromStory} />;
 }
 
 export default function SellPage(props: PageProps<"/sell">) {
