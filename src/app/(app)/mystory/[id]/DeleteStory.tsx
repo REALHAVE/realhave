@@ -32,14 +32,14 @@ export default function DeleteStory({ storyId }: { storyId: string }) {
   if (!asking) {
     return (
       <button type="button" className={styles.lineBtn} onClick={() => setAsking(true)}>
-        스토리 삭제
+        기록 삭제
       </button>
     );
   }
   return (
     <div className={styles.confirm} role="dialog" aria-label="삭제 확인">
       <p>
-        이 스토리와 사진·영수증을 모두 삭제할까요? 삭제하면 되돌릴 수 없어요.
+        이 기록과 사진·영수증을 모두 삭제할까요? 삭제하면 되돌릴 수 없어요.
         <br />
         (이미 등록한 판매 상품은 그대로 남아요)
       </p>

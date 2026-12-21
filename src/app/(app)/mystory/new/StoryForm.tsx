@@ -17,7 +17,7 @@ function todayKst() {
   return new Intl.DateTimeFormat("sv-SE", { timeZone: "Asia/Seoul" }).format(new Date());
 }
 
-// 마이스토리 등록: 상품명 · 구매일자 · 구매처 · 상품 사진 · 구매영수증
+// 나의옷장 기록: 상품명 · 구매일자 · 구매처 · 상품 사진 · 구매영수증
 export default function StoryForm({ places }: { places: Place[] }) {
   const router = useRouter();
   const [title, setTitle] = useState("");
@@ -118,7 +118,7 @@ export default function StoryForm({ places }: { places: Place[] }) {
         )}
 
         <p className={sell.hint} style={{ marginBottom: 16 }}>
-          🔒 마이스토리는 <b>나만 볼 수 있어요.</b> 구입한 날 영수증과 사진을 남겨 두면, 나중에 판매할 때 그대로 불러올
+          🔒 나의옷장은 <b>나만 볼 수 있어요.</b> 구입한 날 영수증과 사진을 남겨 두면, 나중에 판매할 때 그대로 불러올
           수 있어요.
         </p>
 
@@ -210,7 +210,7 @@ export default function StoryForm({ places }: { places: Place[] }) {
 
       <div className={sell.footer}>
         <button type="button" className={sell.submit} disabled={Boolean(busy)} onClick={submit}>
-          {busy || "마이스토리에 저장"}
+          {busy || "나의옷장에 저장"}
         </button>
       </div>
     </>

@@ -6,7 +6,7 @@ import { countMyStories, getPlaces, STORY_LIMIT } from "@/lib/stories";
 import sell from "../../sell/sell.module.css";
 import StoryForm from "./StoryForm";
 
-export const metadata = { title: "마이스토리 등록 · Real HAVE" };
+export const metadata = { title: "나의옷장 기록 · Real HAVE" };
 
 async function Content() {
   const user = await getSessionUser();
@@ -19,9 +19,9 @@ async function Content() {
   if (count >= STORY_LIMIT) {
     return (
       <p className={sell.blocked}>
-        마이스토리는 최대 {STORY_LIMIT}개까지 기록할 수 있어요.
+        나의옷장에는 최대 {STORY_LIMIT}개까지 기록할 수 있어요.
         <br />
-        기존 스토리를 삭제한 뒤 등록해 주세요.
+        기존 기록을 삭제한 뒤 등록해 주세요.
       </p>
     );
   }
@@ -31,7 +31,7 @@ async function Content() {
 export default function NewStoryPage() {
   return (
     <>
-      <SubTopBar title="마이스토리 등록" fallback="/mystory" />
+      <SubTopBar title="나의옷장 기록" fallback="/mystory" />
       <Suspense fallback={<p className={sell.blocked}>불러오는 중…</p>}>
         <Content />
       </Suspense>

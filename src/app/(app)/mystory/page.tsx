@@ -8,7 +8,7 @@ import { listMyStories, STORY_LIMIT, STORY_STATUS_LABEL } from "@/lib/stories";
 import support from "../support/support.module.css";
 import styles from "./mystory.module.css";
 
-export const metadata = { title: "마이스토리 · Real HAVE" };
+export const metadata = { title: "나의옷장 · Real HAVE" };
 
 async function Content() {
   const user = await getSessionUser();
@@ -23,18 +23,18 @@ async function Content() {
       </p>
       {stories.length >= STORY_LIMIT ? (
         <p className={styles.limit}>
-          마이스토리는 최대 {STORY_LIMIT}개까지 기록할 수 있어요. 새로 기록하려면 기존 스토리를 삭제해 주세요.
+          나의옷장에는 최대 {STORY_LIMIT}개까지 기록할 수 있어요. 새로 기록하려면 기존 기록을 삭제해 주세요.
         </p>
       ) : (
         <Link href="/mystory/new" className={styles.addBtn}>
-          + 새 스토리 기록하기
+          + 나의옷장에 기록하기
         </Link>
       )}
       <p className={styles.count}>
         기록 {stories.length} / {STORY_LIMIT}
       </p>
       {stories.length === 0 ? (
-        <p className={support.empty}>아직 기록한 스토리가 없어요.</p>
+        <p className={support.empty}>아직 나의옷장에 기록한 상품이 없어요.</p>
       ) : (
         <div className={styles.grid}>
           {stories.map((s) => (
@@ -64,7 +64,7 @@ async function Content() {
 export default function MyStoryPage() {
   return (
     <>
-      <SubTopBar title="마이스토리" fallback="/mypage" />
+      <SubTopBar title="나의옷장" fallback="/mypage" />
       <Suspense fallback={<p className={support.empty}>불러오는 중…</p>}>
         <Content />
       </Suspense>

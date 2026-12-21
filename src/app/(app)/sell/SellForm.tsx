@@ -13,7 +13,7 @@ import styles from "./sell.module.css";
 // file 이 있으면 새로 고른 사진, path 만 있으면 이미 올라가 있는 사진(수정 화면)
 type Photo = { key: string; preview: string; file?: File; path?: string; fromStory?: boolean };
 
-// 마이스토리에서 불러올 기록 (사진·영수증은 잠깐 쓰는 주소)
+// 나의옷장에서 불러올 기록 (사진·영수증은 잠깐 쓰는 주소)
 export type FromStory = {
   id: string;
   title: string;
@@ -75,7 +75,7 @@ export default function SellForm({
   const previews = useRef<string[]>([]);
   useEffect(() => () => previews.current.forEach((u) => URL.revokeObjectURL(u)), []);
 
-  // 마이스토리 사진·영수증을 내려받아 "새로 고른 사진"처럼 넣어 둠 (등록할 때 판매용 저장소로 올라감)
+  // 나의옷장 사진·영수증을 내려받아 "새로 고른 사진"처럼 넣어 둠 (등록할 때 판매용 저장소로 올라감)
   const [storyLoading, setStoryLoading] = useState(Boolean(fromStory));
   useEffect(() => {
     if (!fromStory) return;
@@ -126,7 +126,7 @@ export default function SellForm({
   }
 
   function validate(): string | null {
-    if (storyLoading) return "마이스토리 구매영수증을 불러오는 중이에요. 잠시만 기다려 주세요.";
+    if (storyLoading) return "나의옷장 구매영수증을 불러오는 중이에요. 잠시만 기다려 주세요.";
     if (photos.length === 0)
       return fromStory ? "판매하는 지금의 상태 사진을 1장 이상 올려주세요." : "상품 사진을 1장 이상 올려주세요.";
     if (certs.length === 0) return "정품인증 사진(한글택·인보이스·영수증)을 1장 이상 올려주세요.";
@@ -234,7 +234,7 @@ export default function SellForm({
         );
       }
 
-      // 마이스토리에서 왔으면 그 기록에 판매 상품을 연결 (판매중·판매완료 표시)
+      // 나의옷장에서 왔으면 그 기록에 판매 상품을 연결 (판매중·판매완료 표시)
       if (fromStory && !isEdit) {
         await supabase.from("stories").update({ product_id: pid }).eq("id", fromStory.id);
       }
@@ -292,10 +292,10 @@ export default function SellForm({
           {fromStory && (
             <p className={styles.storyNotice}>
               {storyLoading
-                ? "마이스토리 구매영수증을 불러오는 중…"
+                ? "나의옷장 구매영수증을 불러오는 중…"
                 : fromStory.receipts.length > 0
-                  ? "🧾 마이스토리에 보관한 구매영수증을 불러왔어요."
-                  : "마이스토리에 보관한 구매영수증이 없어요. 정품인증 사진을 직접 올려 주세요."}
+                  ? "🧾 나의옷장에 보관한 구매영수증을 불러왔어요."
+                  : "나의옷장에 보관한 구매영수증이 없어요. 정품인증 사진을 직접 올려 주세요."}
             </p>
           )}
           <div className={styles.photoRow}>
