@@ -40,6 +40,10 @@ export const metadata: Metadata = {
   // 아이폰 "홈 화면에 추가" 시 앱처럼 열리게
   appleWebApp: { capable: true, title: "리얼해브", statusBarStyle: "default" },
   formatDetection: { telephone: false },
+  // 검색엔진 사이트 소유 확인 (공개 값)
+  verification: {
+    other: { "naver-site-verification": "65b67a8b4cf669483f7df20c429128b697d75135" },
+  },
 };
 
 export const viewport: Viewport = {
