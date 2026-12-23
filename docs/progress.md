@@ -201,3 +201,6 @@
   - 대표님: 서치어드바이저 사이트 등록·소유확인·웹 페이지 수집 요청(2026-12-23 20:20) 완료. 사이트맵 제출·robots.txt 검증은 대표님 진행 (반영까지 며칠~2~3주)
   - 할 일 후보: Google Search Console 등록, 상품 상세 페이지별 제목·설명(검색용), 출시 전 테스트 상품 정리
 - **Google Search Console 등록 완료** — URL 접두어 속성 `https://www.realhave.co.kr`, HTML 태그 소유확인(layout.tsx `verification.google`) (7975fd8). 홈 URL 검사 결과 "URL이 Google에 등록되어 있음", 색인 생성 요청 완료(2026-12-23). 사이트맵(sitemap.xml) 제출은 대표님 진행. 확인: 구글에서 `site:www.realhave.co.kr`
+- **상품별 검색용 제목·설명 자동 생성** (60db9f8) — `products/[id]` generateMetadata + `src/lib/seo.ts`(로그인 없는 공개 조회, 몇 분 캐시)
+  - 제목 "{브랜드 영문} {회원 제목} - 리얼해브", 설명 "{브랜드 한글} · {카테고리} · 상태 · 가격(판매완료) · 정품인증 완료 중고명품", 공유 미리보기에 대표 사진
+  - 판매완료 → noindex(공유 미리보기 유지), 심사중·반려·삭제·없음 → 기본 제목 + noindex. 판매자 정보는 넣지 않음. 회원이 쓴 제목은 저장값 그대로
