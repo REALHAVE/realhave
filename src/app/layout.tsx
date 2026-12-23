@@ -45,6 +45,7 @@ export const metadata: Metadata = {
   formatDetection: { telephone: false },
   // 검색엔진 사이트 소유 확인 (공개 값)
   verification: {
+    google: "IixTuzdv7ixvwnJecqDe5k2tpCjI0cO2v_VwPOfBxxY",
     other: { "naver-site-verification": "65b67a8b4cf669483f7df20c429128b697d75135" },
   },
 };
