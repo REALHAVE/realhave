@@ -24,8 +24,18 @@ const playfair = Playfair_Display({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://www.realhave.co.kr"),
   title: "Real HAVE · 리얼해브",
   description: "정품인증 중고명품 개인간 거래",
+  // 검색 결과·카카오톡·네이버 공유 미리보기
+  openGraph: {
+    type: "website",
+    siteName: "리얼해브 Real HAVE",
+    title: "Real HAVE · 리얼해브",
+    description: "정품인증 중고명품 개인간 거래",
+    url: "/",
+    locale: "ko_KR",
+  },
   applicationName: "리얼해브",
   // 아이폰 "홈 화면에 추가" 시 앱처럼 열리게
   appleWebApp: { capable: true, title: "리얼해브", statusBarStyle: "default" },
