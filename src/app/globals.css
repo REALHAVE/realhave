@@ -61,3 +61,16 @@ button {
 .display {
   font-family: var(--font-display);
 }
+
+/* 화면에는 안 보이지만 검색엔진·화면낭독기는 읽는 글자 */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}

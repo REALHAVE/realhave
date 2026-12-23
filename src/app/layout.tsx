@@ -25,14 +25,17 @@ const playfair = Playfair_Display({
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.realhave.co.kr"),
-  title: "Real HAVE · 리얼해브",
-  description: "정품인증 중고명품 개인간 거래",
+  // 검색 결과 제목: 한글 이름을 앞에 (네이버 "리얼해브" 검색)
+  title: "리얼해브 Real HAVE - 정품인증 중고명품 거래",
+  description:
+    "리얼해브는 백화점·정식 매장에서 구입한 명품만 정품인증 후 거래하는 중고명품 개인간 거래 서비스입니다.",
   // 검색 결과·카카오톡·네이버 공유 미리보기
   openGraph: {
     type: "website",
     siteName: "리얼해브 Real HAVE",
-    title: "Real HAVE · 리얼해브",
-    description: "정품인증 중고명품 개인간 거래",
+    title: "리얼해브 Real HAVE - 정품인증 중고명품 거래",
+    description:
+      "리얼해브는 백화점·정식 매장에서 구입한 명품만 정품인증 후 거래하는 중고명품 개인간 거래 서비스입니다.",
     url: "/",
     locale: "ko_KR",
   },

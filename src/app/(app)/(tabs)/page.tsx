@@ -36,6 +36,8 @@ async function LatestProducts() {
 export default function HomePage() {
   return (
     <>
+      {/* 검색엔진·화면낭독기용 대표 제목 (화면에는 안 보임) */}
+      <h1 className="sr-only">리얼해브 Real HAVE - 정품인증 중고명품 개인간 거래</h1>
       <TopBar />
 
       <Link href="/search" className={styles.search}>
