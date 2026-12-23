@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
@@ -6,13 +7,48 @@ import { getLatestRejectReason } from "@/lib/admin-data";
 import { getSessionUser } from "@/lib/auth/session";
 import { getProductDetail, isUuid } from "@/lib/catalog";
 import { formatPrice, sizeLabel } from "@/lib/format";
+import { getProductSeo } from "@/lib/seo";
 import PhotoSlider from "./PhotoSlider";
 import ViewCounter from "./ViewCounter";
 import DetailActions from "./DetailActions";
 import { didIBuy, isWished } from "@/lib/chat";
 import styles from "./detail.module.css";
 
-export const metadata = { title: "상품 상세 · Real HAVE" };
+// 검색 결과·공유 미리보기 제목 (회원이 쓴 제목은 그대로, 브랜드와 "- 리얼해브"만 덧붙여 자동 생성)
+export async function generateMetadata({ params }: PageProps<"/products/[id]">): Promise<Metadata> {
+  const { id } = await params;
+  const p = isUuid(id) ? await getProductSeo(id) : null;
+  // 공개되지 않은 상품(심사중·반려·삭제·없음)은 검색 결과에서 제외
+  if (!p || p.status === "deleted") {
+    return { title: "상품 상세 · 리얼해브", robots: { index: false, follow: true } };
+  }
+  const title = `${p.brandEn} ${p.title} - 리얼해브`;
+  const description = [
+    p.brandKo ?? p.brandEn,
+    p.category,
+    p.grade === "NEW" ? "새상품" : `상태 ${p.grade}`,
+    p.status === "sold" ? "판매완료" : formatPrice(p.price),
+    "정품인증 완료 중고명품",
+  ]
+    .filter(Boolean)
+    .join(" · ");
+  return {
+    title,
+    description,
+    alternates: { canonical: `/products/${p.id}` },
+    // 판매완료 상품은 검색 결과에서 빼고, 링크 공유 미리보기는 유지
+    robots: p.status === "sold" ? { index: false, follow: true } : undefined,
+    openGraph: {
+      type: "website",
+      siteName: "리얼해브 Real HAVE",
+      title,
+      description,
+      url: `/products/${p.id}`,
+      locale: "ko_KR",
+      images: p.image ? [{ url: p.image }] : undefined,
+    },
+  };
+}
 
 const AUTH_NOTICE: Record<string, string> = {
   pending: "정품인증 심사 중이에요. 승인 전까지 다른 회원에게는 보이지 않아요.",
