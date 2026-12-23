@@ -200,3 +200,4 @@
   - 사이트 제목 "리얼해브 Real HAVE - 정품인증 중고명품 거래", 설명 "리얼해브는 백화점·정식 매장에서 구입한 명품만 정품인증 후 거래하는 중고명품 개인간 거래 서비스입니다.", 홈 숨은 h1(`.sr-only`) (d07fcee)
   - 대표님: 서치어드바이저 사이트 등록·소유확인·웹 페이지 수집 요청(2026-12-23 20:20) 완료. 사이트맵 제출·robots.txt 검증은 대표님 진행 (반영까지 며칠~2~3주)
   - 할 일 후보: Google Search Console 등록, 상품 상세 페이지별 제목·설명(검색용), 출시 전 테스트 상품 정리
+- **Google Search Console 등록 완료** — URL 접두어 속성 `https://www.realhave.co.kr`, HTML 태그 소유확인(layout.tsx `verification.google`) (7975fd8). 홈 URL 검사 결과 "URL이 Google에 등록되어 있음", 색인 생성 요청 완료(2026-12-23). 사이트맵(sitemap.xml) 제출은 대표님 진행. 확인: 구글에서 `site:www.realhave.co.kr`
