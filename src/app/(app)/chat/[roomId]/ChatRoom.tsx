@@ -5,6 +5,8 @@ import type { ChatMessage } from "@/lib/chat";
 import { dateLabel, timeOfDay } from "@/lib/format";
 import { prepareImage, randomId } from "@/lib/image";
 import { createClient } from "@/lib/supabase/client";
+import { findPayNumbers } from "@/lib/fraud-check";
+import FraudCheck from "./FraudCheck";
 import styles from "../chat.module.css";
 
 const KST_DAY = (iso: string) => new Date(new Date(iso).getTime() + 9 * 3600_000).toISOString().slice(0, 10);
@@ -186,6 +188,7 @@ export default function ChatRoom({
         {messages.map((m, i) => {
           const mine = m.sender_id === myId;
           const newDay = i === 0 || KST_DAY(messages[i - 1].created_at) !== KST_DAY(m.created_at);
+          const payNumbers = mine ? [] : findPayNumbers(m.body);
           return (
             <div key={m.id} style={{ display: "contents" }}>
               {newDay && <div className={styles.day}>{dateLabel(m.created_at)}</div>}
@@ -204,6 +207,7 @@ export default function ChatRoom({
                 )}
                 <span className={styles.stamp}>{timeOfDay(m.created_at)}</span>
               </div>
+              {payNumbers.length > 0 && <FraudCheck numbers={payNumbers} />}
             </div>
           );
         })}

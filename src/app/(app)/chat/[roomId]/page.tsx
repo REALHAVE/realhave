@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { FRAUD_CHECK_SITES } from "@/lib/fraud-check";
 import { notFound, redirect } from "next/navigation";
 import { Suspense } from "react";
 import SubTopBar from "@/components/SubTopBar";
@@ -73,6 +74,14 @@ async function Content({ params }: { params: PageProps<"/chat/[roomId]">["params
         <p className={styles.guide}>
           🔒 직거래 안전 가이드 — 거래 전 정품 인증 서류(한글표기 택·인보이스)를 반드시 채팅으로
           확인하세요. 선입금 요구는 주의하세요.
+          <span className={styles.fraudGuide}>
+            입금 전 계좌·전화번호 사기 이력 조회:
+            {FRAUD_CHECK_SITES.map((s) => (
+              <a key={s.name} href={s.url} target="_blank" rel="noopener noreferrer">
+                {s.name} ↗
+              </a>
+            ))}
+          </span>
         </p>
       </div>
 
