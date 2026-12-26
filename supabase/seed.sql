@@ -4,16 +4,18 @@
 
 -- 구매처
 insert into public.purchase_places (code, region, name, sort_order) values
-  ('dom_h_dept',   'domestic', '국내H백화점', 1),
-  ('dom_l_dept',   'domestic', '국내L백화점', 2),
-  ('dom_s_dept',   'domestic', '국내S백화점', 3),
-  ('dom_roadshop', 'domestic', '국내로드샵',  4),
-  ('dom_dutyfree', 'domestic', '국내면세점',  5),
-  ('dom_etc',      'domestic', '국내구매',    6),
-  ('ovs_dept',     'overseas', '해외백화점',  7),
-  ('ovs_roadshop', 'overseas', '해외로드샵',  8),
-  ('ovs_dutyfree', 'overseas', '해외면세점',  9),
-  ('ovs_etc',      'overseas', '해외구매',   10);
+  ('dom_h_dept',           'domestic', '국내H백화점',          1),
+  ('dom_s_dept',           'domestic', '국내S백화점',          2),
+  ('dom_l_dept',           'domestic', '국내L백화점',          3),
+  ('dom_g_dept',           'domestic', '국내G백화점',          4),
+  ('dom_s_premium_outlet', 'domestic', '국내S프리미엄아울렛',  5),
+  ('dom_l_premium_outlet', 'domestic', '국내L프리미엄아울렛',  6),
+  ('dom_roadshop',         'domestic', '국내로드샵',           7),
+  ('dom_dutyfree',         'domestic', '국내면세점',           8),
+  ('ovs_dept',             'overseas', '해외백화점',          11),
+  ('ovs_roadshop',         'overseas', '해외로드샵',          12),
+  ('ovs_dutyfree',         'overseas', '해외면세점',          13),
+  ('ovs_etc',              'overseas', '해외구매',            14);
 
 -- 거래방식
 insert into public.trade_methods (code, name, sort_order) values
