@@ -28,7 +28,7 @@ export async function generateMetadata({ params }: PageProps<"/products/[id]">):
     p.category,
     p.grade === "NEW" ? "새상품" : `상태 ${p.grade}`,
     p.status === "sold" ? "판매완료" : formatPrice(p.price),
-    "정품인증 완료 중고명품",
+    "구매증빙 확인 완료 중고명품",
   ]
     .filter(Boolean)
     .join(" · ");
