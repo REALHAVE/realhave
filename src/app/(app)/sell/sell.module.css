@@ -483,3 +483,15 @@
   line-height: 1.6;
 }
 
+
+/* 구매처 칩: 4칸, 긴 이름(국내L프리미엄아울렛 등)은 잘리지 않고 2줄로 */
+.placeChips .chip {
+  white-space: normal;
+  overflow: visible;
+  line-height: 1.3;
+  padding: 7px 2px;
+  min-height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}

@@ -419,7 +419,7 @@ export default function SellForm({
           {(["domestic", "overseas"] as const).map((region) => (
             <div key={region} className={styles.placeGroup}>
               <div className={styles.placeLabel}>{region === "domestic" ? "국내" : "해외"}</div>
-              <div className={`${styles.chips} ${region === "domestic" ? styles.grid3 : styles.grid4}`}>
+              <div className={`${styles.chips} ${styles.grid4} ${styles.placeChips}`}>
                 {options.places.filter((p) => p.region === region).map((p) => (
                   <button key={p.code} type="button"
                     className={`${styles.chip} ${place === p.code ? styles.sel : ""}`}

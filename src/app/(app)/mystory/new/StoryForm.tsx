@@ -238,7 +238,7 @@ export default function StoryForm({ places, initial }: { places: Place[]; initia
           {(["domestic", "overseas"] as const).map((region) => (
             <div key={region} className={sell.placeGroup}>
               <div className={sell.placeLabel}>{region === "domestic" ? "국내" : "해외"}</div>
-              <div className={`${sell.chips} ${region === "domestic" ? sell.grid3 : sell.grid4}`}>
+              <div className={`${sell.chips} ${sell.grid4} ${sell.placeChips}`}>
                 {places.filter((p) => p.region === region).map((p) => (
                   <button key={p.code} type="button"
                     className={`${sell.chip} ${place === p.code ? sell.sel : ""}`}
