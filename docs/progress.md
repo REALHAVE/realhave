@@ -222,3 +222,4 @@
 - **SQL 32 `brands_more3`** (7c6589f, 대표 실행·확인): 추천 48개 중 MESSIKA·MCM·JACQUEMUS·AMIRI·SUPREME 제외 43개 추가 → 브랜드 총 200개
   - 기준: 중고가 이상 명품만(코치·마이클코어스·롱샴 등 제외)
 - 결정(2026-12-26, 대표): 브랜드 정리 완료(PEUTEREY 한글명은 대표가 직접 '페트레이'로 수정). 뷰티는 개봉 상품도 받음(미개봉 제한 없음). 다음: Apple Developer 등록
+- Apple Developer: 대표가 **개인(Individual)** 으로 신청 진행 예정(2026-12-26). 아직 개인사업자·법인 아님 → 사업자등록은 2027년 예정(그때 사업자번호·통신판매중개업 신고 반영, Apple 계정 조직 전환 가능). iOS 빌드는 Mac 필요 → 클라우드 빌드(GitHub Actions macOS/Codemagic) 안내 예정
